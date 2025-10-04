@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_hn_assign_benefit_deduction__form_view" model="ir.ui.view">
+        <field name="name">hr.hn.assign.benefit.deduction.form.view</field>
+        <field name="model">hr.hn.assign.benefit.deduction</field>
+        <field name="arch" type="xml">
+            <form string="Asignar beneficios y deducciones">
+                <header>
+                    <button name="get_employees" type="object" string="Obtener empleados" class="oe_highlight" attrs="{'invisible':[('state','!=','draft')]}" />
+                    <button name="apply_assignment" type="object" string="Aplicar" attrs="{'invisible':[('state','!=','draft')]}"/>
+                    <button name="process_file" type="object" string="Importar empleados" attrs="{'invisible':[('state','!=','draft')]}"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Filtros de empleado">
+                            <field name="department_id" options="{'no_create': true, 'no_open': true}" attrs="{'readonly':[('state','!=','draft')]}" />
+                        </group>
+                        <group string="Importar empleados">
+                            <field name="file"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Beneficio/Deducción">
+                            <field name="category" required="True" attrs="{'readonly':[('state','!=','draft')]}"/>
+                            <field name="rule_id" domain="[('benefit_deduction','=',True),('category_id.category','=',category)]" options="{'no_create': true, 'no_open': true}" required="True" attrs="{'readonly':[('state','!=','draft')]}"/>
+                        </group>
+                        <group string="Tipo">
+                            <field name="type" required="True" attrs="{'readonly':[('state','!=','draft')]}"/>
+                            <field name="amount" attrs="{'readonly':[('state','!=','draft')],'required':[('type','=','fixed')],'invisible':[('type','!=','fixed')]}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Pago programado">
+                            <field name="schedule_pay" required="True" attrs="{'readonly':[('state','!=','draft')]}"/>
+                            <field name="apply_in" attrs="{'readonly':[('state','!=','draft')],'required':[('schedule_pay','=','bi-weekly')],'invisible':[('schedule_pay','!=','bi-weekly')]}"/>
+                            <field name="periodicity" required="True" attrs="{'readonly':[('state','!=','draft')]}"/>
+                        </group>
+                        <group string="Periodicidad Finita" attrs="{'invisible':[('periodicity','!=','finite')]}">
+                            <field name="start_date" attrs="{'readonly':[('state','!=','draft')],'required':[('periodicity','=','finite')]}"/>
+                            <field name="fee_numbers" attrs="{'readonly':[('state','!=','draft')],'required':[('periodicity','=','finite')]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Empleados" name="employees">
+                            <field name="line_ids" attrs="{'readonly':[('state','!=','draft')]}">
+                                <tree editable="bottom">
+                                    <field name="employee_id" options="{'no_create': true, 'no_open': true}"/>
+                                    <field name="description"/>
+                                    <field name="amount" sum="total"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_hn_assign_benefit_deduction_tree_view" model="ir.ui.view">
+		<field name="name">hr.hn.assign.benefit.deduction.tree.view</field>
+		<field name="model">hr.hn.assign.benefit.deduction</field>
+		<field name="arch" type="xml">
+			<tree>
+				<field name="department_id"/>
+                <field name="rule_id"/>
+			</tree>
+		</field>
+	</record>
+
+    <record id="hr_hn_assign_benefit_deduction__action" model="ir.actions.act_window">
+        <field name="name">Asignar Beneficio/Deducción</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hr.hn.assign.benefit.deduction</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                There is no examples click here to add new Reporte de Beneficios y Deducciones.
+            </p>
+        </field>
+    </record>
+</odoo>

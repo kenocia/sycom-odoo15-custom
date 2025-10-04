@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.form</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="after">
+                <group string="Autogestión RRHH" groups="hr_self_management.admin_hr_self_management">
+                    <group>
+                        <field name="is_self_management" widget="boolean_toggle"/>
+                        <field name="hr_password" password="True" attrs="{'invisible':[('is_self_management','!=',True)],'required':[('is_self_management','=',True)]}"/>
+                        <field name="is_accumulate_vacations" widget="boolean_toggle"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

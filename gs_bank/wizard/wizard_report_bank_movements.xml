@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="wizard_report_bank_movements_wizard" model="ir.ui.view">
+            <field name="name">wizard.report.bank.movements</field>
+            <field name="model">wizard.report.bank.movements</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <div>
+                            <h4>Reporte de Movimientos Bancarios</h4>      
+                            <br/>                      
+                            <div>
+                                Desde
+                                <field name="date_from" class="oe_inline"/>
+                                Hasta
+                                <field name="date_to" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="journal_id"  domain="[('type', '=', 'bank')]"  string="Diario"/>
+                            <field name="type_transaction" string="Tipo de Transacción"/>
+                        </group> 
+                    </group>
+
+                    <footer>
+                        <button name="print_report"
+                            string="Export XLSX"
+                            type="object"
+                            class="oe_highlight"
+                            />
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="wizard_report_bank_movements_wizard_action" model="ir.actions.act_window">
+            <field name="name">Reporte Movimientos Bancarios</field>
+            <field name="res_model">wizard.report.bank.movements</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="wizard_report_bank_movements_wizard"/>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>

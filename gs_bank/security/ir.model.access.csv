@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bank_user,gs_bank.bank,model_bank,base.group_user,1,1,1,1
+access_bank_transaction_line_user,gs_bank.bank.transaction.line,model_bank_transaction_line,base.group_user,1,1,1,1
+access_wizard_report_bank_movements_user,gs_bank.wizard.report.bank.movements,model_wizard_report_bank_movements,base.group_user,1,1,1,1

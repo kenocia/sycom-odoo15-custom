@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+        <menuitem id="hn_sar_sales_book" name="Libro de Ventas" action="hn_sar_sales_book_menu_action" parent="cmc_purchase_book.hn_sar_books" />
+</odoo>

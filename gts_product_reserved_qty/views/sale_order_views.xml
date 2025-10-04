@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_picking_inherit_form" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!--            check availability function-->
+            <xpath expr="//button[@name='action_assign']" position="replace"/>
+            <xpath expr="//field[@name='quantity_done']" position="before">
+                <field name="date_reserved" string="Date Reserved"/>
+                <field name="to_reserve" string="To Reserve" invisible="True"/>
+            </xpath>
+
+            <xpath expr="//field[@name='quantity_done']" position="after">
+                <button name="gts_product_reserved_qty.reserved_qty_action" type="action" class="btn-primary"
+                        string="Reserved Qty"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_search_tree_inherit" model="ir.ui.view">
+        <field name="name">stock.view_move_line_tree.inherit</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='done']" position="after">
+                <field name="to_reserve" string="To Reserve" invisible="False"/>
+                <filter string="Reserved Qty" name="to_reserve" domain="[('to_reserve','=',True)]"
+                        help="Stock that have been Reserved"/>
+
+                <filter string="Today" name="current_date_filter" domain="[('date_reserved','=',current_date)]"/>
+
+                <filter string="Tomorrow" name="last_1_day" separator="1" domain="[('date_reserved','&gt;',
+                ((context_today()).strftime('%Y-%m-%d'))), ('date_reserved','&lt;',
+                ((context_today()+datetime.timedelta(days=2)).strftime('%Y-%m-%d')))]"/>
+
+                <filter string="This Week" name="this_week" separator="1" domain="[('date_reserved','>=',
+                ((context_today()).strftime('%Y-%m-%d'))), ('date_reserved','&lt;',
+                ((context_today()+datetime.timedelta(days=7)).strftime('%Y-%m-%d')))]"/>
+
+                <filter string="This Month" name="this_month" separator="1" domain="[('date_reserved','>=',
+                ((context_today()).strftime('%Y-%m-%d'))), ('date_reserved','&lt;',
+                ((context_today()+datetime.timedelta(days=30)).strftime('%Y-%m-%d')))]"/>
+
+            </xpath>
+            <xpath expr="//filter[@name='groupby_picking_id']" position="after">
+                <separator/>
+                <filter string="Reserved Date" name="date_reserve" domain="[]" context="{'group_by': 'date_reserved'}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="view_move_tree_list_inherit" model="ir.ui.view">
+        <field name="name">stock.view_move_tree.inherit</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_uom_qty']" position="after">
+                <field name="date_reserved" optional="hide"/>
+                <field name="to_reserve" optional="hide" string="Reserved Qty"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="action_schedule_delivery" model="ir.actions.act_window">
+        <field name="name">Delivery Schedule</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">stock.move</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="view_id" ref="stock.view_move_tree"/>
+        <field name="context">{'search_default_future': 1, 'search_default_ready': 1,'search_default_current_date_filter': 1}</field>
+        <field name="help">
+            No data found!!!
+        </field>
+    </record>
+
+
+    <menuitem id="delivery_schedule_menu_root"
+              name="Delivery Schedule"
+              action="action_schedule_delivery"
+              parent="sale.sale_order_menu"
+              sequence="3"/>
+
+
+</odoo>

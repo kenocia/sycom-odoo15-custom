@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- View bank form -->
+    <record id="view_bank_form_inherit" model="ir.ui.view">
+        <field name="name">view.bank.form.inherit</field>
+        <field name="model">bank</field>
+        <field name="inherit_id" ref="gs_bank.view_bank_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='partner_id']" position="before"> 
+                <field name="can_be_reconciled"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='partner_id']" position="attributes"> 
+                <attribute name="attrs">{'required':[('can_be_reconciled','=',True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='type_move']" position="after">
+                <field name="reconciled" redonly="1" force_save="1"/>
+                <button name="action_open_manual_reconciliation_widget" type="object" string="Conciliar" attrs="{'invisible':['|','|',('can_be_reconciled','=',False),('parent.state','!=','done'),('reconciled','=',True)]}" class="oe_highlight"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

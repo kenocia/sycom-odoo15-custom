@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="hn_sar_books" name="Libros del SAR" parent="account.menu_finance_reports" groups="account.group_account_manager">
+        <menuitem id="hn_sar_purchase_book" name="Libro de Compras" action="hn_sar_purchase_book_menu_action"/>
+    </menuitem>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="hr_self_management_category" model="ir.module.category">
+            <field name="name">Autogestión RRHH</field>
+            <field name="description">Permisos para Autogestión RRHH</field>
+            <field name="sequence">6</field>
+        </record>
+
+        <record id="admin_hr_self_management" model="res.groups">
+            <field name="category_id" ref="hr_self_management.hr_self_management_category"/>
+            <field name="name">Administrador</field>
+        </record>
+    </data>
+</odoo>

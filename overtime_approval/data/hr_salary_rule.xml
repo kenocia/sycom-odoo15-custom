@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="salary_rule_extra_hour_25" model="hr.salary.rule">
+            <field name="name">Hora Extra 25%</field>
+            <field name="code">HRS25</field>
+            <field name="active">True</field>
+            <field name="appears_on_payslip">True</field>
+            <field name="benefit_deduction">True</field>
+            <field name="is_hour_extra">True</field>
+            <field name="sequence">99</field>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="category_id">2</field>
+            <field name="amount_python_compute">
+amount = 0
+
+line = contract.benefit_deduction_ids.filtered(lambda x: x.rule_id.code == 'HRS25')
+if line:
+    if line.state == 'progress':
+        if line.periodicity == 'infinite':
+            if line.schedule_pay == 'semi-monthly':
+                if line.apply_in == 'first':
+                    if payslip.date_from.day == 1:
+                        amount = line.get_fee_amount()
+
+                if line.apply_in == 'second':
+                    if payslip.date_from.day == 16:
+                        amount = line.get_fee_amount()
+
+                if line.apply_in == 'both':
+                    amount = line.get_fee_amount()
+
+            elif line.schedule_pay == 'weekly':
+                if line.apply_in_week == 'week1':
+                    if payslip.apply_in_week == 'week1':
+                        amount = line.get_fee_amount()
+                elif line.apply_in_week == 'week2':
+                    if payslip.apply_in_week == 'week2':
+                        amount = line.get_fee_amount()
+                elif line.apply_in_week == 'week3':
+                    if payslip.apply_in_week == 'week3':
+                        amount = line.get_fee_amount()
+                elif line.apply_in_week == 'week4':
+                    if payslip.apply_in_week == 'week4':
+                        amount = line.get_fee_amount()
+                elif line.apply_in_week == 'week5':
+                    if payslip.apply_in_week == 'week5':
+                        amount = line.get_fee_amount()
+                else:
+                    amount = line.get_fee_amount() 
+
+            else:
+                amount = line.get_fee_amount()
+        else:
+            if payslip.date_from &gt;= line.start_date:
+                if line.fee_numbers_apply &lt; line.fee_numbers:
+                    if line.schedule_pay == 'semi-monthly':
+                        if line.apply_in == 'first':
+                            if payslip.date_from.day == 1:
+                                amount = line.get_fee_amount()
+
+                        if line.apply_in == 'second':
+                            if payslip.date_from.day == 16:
+                                amount = line.get_fee_amount()
+
+                        if line.apply_in == 'both':
+                            amount = line.get_fee_amount()
+
+                    elif line.schedule_pay == 'weekly':
+                        if line.apply_in_week == 'week1':
+                            if payslip.apply_in_week == 'week1':
+                                amount = line.get_fee_amount()
+                        elif line.apply_in_week == 'week2':
+                            if payslip.apply_in_week == 'week2':
+                                amount = line.get_fee_amount()
+                        elif line.apply_in_week == 'week3':
+                            if payslip.apply_in_week == 'week3':
+                                amount = line.get_fee_amount()
+                        elif line.apply_in_week == 'week4':
+                            if payslip.apply_in_week == 'week4':
+                                amount = line.get_fee_amount()
+                        elif line.apply_in_week == 'week5':
+                            if payslip.apply_in_week == 'week5':
+                                amount = line.get_fee_amount()
+                        else:
+                            amount = line.get_fee_amount() 
+
+                    else:
+                        amount = line.get_fee_amount()
+
+result = amount
+            </field>
+            <field name="struct_id" ref="payroll_hn.regular_salary_structure"/>
+        </record>
+
+        <record id="salary_rule_extra_hour_50" model="hr.salary.rule">
+            <field name="name">Hora Extra 50%</field>
+            <field name="code">HRS50</field>
+            <field name="active">True</field>
+            <field name="appears_on_payslip">True</field>
+            <field name="benefit_deduction">True</field>
+            <field name="is_hour_extra">True</field>
+            <field name="sequence">99</field>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="category_id">2</field>
+            <field name="amount_python_compute">
+amount = 0
+line = contract.benefit_deduction_ids.filtered(lambda x: x.rule_id.code == 'HRS50')
+if line:
+    if line.state == 'progress':
+        if line.periodicity == 'infinite':
+            if line.schedule_pay == 'semi-monthly':
+                if line.apply_in == 'first':
+                    if payslip.date_from.day == 1:
+                        amount = line.get_fee_amount()
+
+                if line.apply_in == 'second':
+                    if payslip.date_from.day == 16:
+                        amount = line.get_fee_amount()
+
+                if line.apply_in == 'both':
+                    amount = line.get_fee_amount()
+
+            elif line.schedule_pay == 'weekly':
+                if line.apply_in_week == 'week1':
+                    if payslip.apply_in_week == 'week1':
+                        amount = line.get_fee_amount()
+                elif line.apply_in_week == 'week2':
+                    if payslip.apply_in_week == 'week2':
+                        amount = line.get_fee_amount()
+                elif line.apply_in_week == 'week3':
+                    if payslip.apply_in_week == 'week3':
+                        amount = line.get_fee_amount()
+                elif line.apply_in_week == 'week4':
+                    if payslip.apply_in_week == 'week4':
+                        amount = line.get_fee_amount()
+                elif line.apply_in_week == 'week5':
+                    if payslip.apply_in_week == 'week5':
+                        amount = line.get_fee_amount()
+                else:
+                    amount = line.get_fee_amount() 
+
+            else:
+                amount = line.get_fee_amount()
+        else:
+            if payslip.date_from &gt;= line.start_date:
+                if line.fee_numbers_apply &lt; line.fee_numbers:
+                    if line.schedule_pay == 'semi-monthly':
+                        if line.apply_in == 'first':
+                            if payslip.date_from.day == 1:
+                                amount = line.get_fee_amount()
+
+                        if line.apply_in == 'second':
+                            if payslip.date_from.day == 16:
+                                amount = line.get_fee_amount()
+
+                        if line.apply_in == 'both':
+                            amount = line.get_fee_amount()
+
+                    elif line.schedule_pay == 'weekly':
+                        if line.apply_in_week == 'week1':
+                            if payslip.apply_in_week == 'week1':
+                                amount = line.get_fee_amount()
+                        elif line.apply_in_week == 'week2':
+                            if payslip.apply_in_week == 'week2':
+                                amount = line.get_fee_amount()
+                        elif line.apply_in_week == 'week3':
+                            if payslip.apply_in_week == 'week3':
+                                amount = line.get_fee_amount()
+                        elif line.apply_in_week == 'week4':
+                            if payslip.apply_in_week == 'week4':
+                                amount = line.get_fee_amount()
+                        elif line.apply_in_week == 'week5':
+                            if payslip.apply_in_week == 'week5':
+                                amount = line.get_fee_amount()
+                        else:
+                            amount = line.get_fee_amount() 
+
+                    else:
+                        amount = line.get_fee_amount()
+
+result = amount
+            </field>
+            <field name="struct_id" ref="payroll_hn.regular_salary_structure"/>
+        </record>
+
+        <record id="salary_rule_extra_hour_75" model="hr.salary.rule">
+            <field name="name">Hora Extra 75%</field>
+            <field name="code">HRS75</field>
+            <field name="active">True</field>
+            <field name="appears_on_payslip">True</field>
+            <field name="benefit_deduction">True</field>
+            <field name="is_hour_extra">True</field>
+            <field name="sequence">99</field>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="category_id">2</field>
+            <field name="amount_python_compute">
+amount = 0
+
+line = contract.benefit_deduction_ids.filtered(lambda x: x.rule_id.code == 'HRS75')
+if line:
+    if line.state == 'progress':
+        if line.periodicity == 'infinite':
+            if line.schedule_pay == 'semi-monthly':
+                if line.apply_in == 'first':
+                    if payslip.date_from.day == 1:
+                        amount = line.get_fee_amount()
+
+                if line.apply_in == 'second':
+                    if payslip.date_from.day == 16:
+                        amount = line.get_fee_amount()
+
+                if line.apply_in == 'both':
+                    amount = line.get_fee_amount()
+
+            elif line.schedule_pay == 'weekly':
+                if line.apply_in_week == 'week1':
+                    if payslip.apply_in_week == 'week1':
+                        amount = line.get_fee_amount()
+                elif line.apply_in_week == 'week2':
+                    if payslip.apply_in_week == 'week2':
+                        amount = line.get_fee_amount()
+                elif line.apply_in_week == 'week3':
+                    if payslip.apply_in_week == 'week3':
+                        amount = line.get_fee_amount()
+                elif line.apply_in_week == 'week4':
+                    if payslip.apply_in_week == 'week4':
+                        amount = line.get_fee_amount()
+                elif line.apply_in_week == 'week5':
+                    if payslip.apply_in_week == 'week5':
+                        amount = line.get_fee_amount()
+                else:
+                    amount = line.get_fee_amount() 
+
+            else:
+                amount = line.get_fee_amount()
+        else:
+            if payslip.date_from &gt;= line.start_date:
+                if line.fee_numbers_apply &lt; line.fee_numbers:
+                    if line.schedule_pay == 'semi-monthly':
+                        if line.apply_in == 'first':
+                            if payslip.date_from.day == 1:
+                                amount = line.get_fee_amount()
+
+                        if line.apply_in == 'second':
+                            if payslip.date_from.day == 16:
+                                amount = line.get_fee_amount()
+
+                        if line.apply_in == 'both':
+                            amount = line.get_fee_amount()
+
+                    elif line.schedule_pay == 'weekly':
+                        if line.apply_in_week == 'week1':
+                            if payslip.apply_in_week == 'week1':
+                                amount = line.get_fee_amount()
+                        elif line.apply_in_week == 'week2':
+                            if payslip.apply_in_week == 'week2':
+                                amount = line.get_fee_amount()
+                        elif line.apply_in_week == 'week3':
+                            if payslip.apply_in_week == 'week3':
+                                amount = line.get_fee_amount()
+                        elif line.apply_in_week == 'week4':
+                            if payslip.apply_in_week == 'week4':
+                                amount = line.get_fee_amount()
+                        elif line.apply_in_week == 'week5':
+                            if payslip.apply_in_week == 'week5':
+                                amount = line.get_fee_amount()
+                        else:
+                            amount = line.get_fee_amount() 
+
+                    else:
+                        amount = line.get_fee_amount()
+
+result = amount
+            </field>
+            <field name="struct_id" ref="payroll_hn.regular_salary_structure"/>
+        </record>
+</odoo>

@@ -1,0 +1,865 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* gs_bank
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-08-08 18:16+0000\n"
+"PO-Revision-Date: 2023-08-08 12:20-0600\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.3.2\n"
+
+#. module: gs_bank
+#: model:ir.actions.report,print_report_name:gs_bank.action_report_template_cheque_voucher
+msgid "'Cheque Voucher - %s' % (object.name or '')"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid ""
+"<span/>\n"
+"\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\"\""
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "<strong>Movimientos </strong>"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_needaction
+msgid "Action Needed"
+msgstr "Acción Necesaria"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de Excepción de la Actividad"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__activity_state
+msgid "Activity State"
+msgstr "Estado de la Actividad"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del Tipo de Actividad"
+
+#. module: gs_bank
+#: model:ir.model.fields.selection,name:gs_bank.selection__bank__state__cancel
+msgid "Anulado"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__move_id
+msgid "Asiento Contable"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_attachment_count
+msgid "Attachment Count"
+msgstr "Recuento de Archivos Adjuntos"
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "Autorizado Por"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__balance
+msgid "Balance"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.ui.menu,name:gs_bank.bank_menu
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "Banco"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.actions.act_window,name:gs_bank.action_bank_act_window
+#: model:ir.model,name:gs_bank.model_bank
+msgid "Bank"
+msgstr "Banco"
+
+#. module: gs_bank
+#: code:addons/gs_bank/report/report_bank_accounts_xls.py:0
+#, python-format
+msgid "Bank Movements"
+msgstr "Movimientos Bancarios"
+
+#. module: gs_bank
+#: model:ir.model,name:gs_bank.model_report_report_bank_movements_xls_xlsx
+msgid "Bank Movements Report"
+msgstr "Reporte de Movimientos Bancarios"
+
+#. module: gs_bank
+#: model:ir.model,name:gs_bank.model_bank_transaction_line
+msgid "BankTransactionLine"
+msgstr "Línea de transacción bancaria"
+
+#. module: gs_bank
+#: model:ir.model.fields.selection,name:gs_bank.selection__bank__state__draft
+msgid "Borrador"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.wizard_report_bank_movements_wizard
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_form
+msgid "Cancelar"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__amount_in_words
+msgid "Cantidad en Letras"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.actions.act_window,name:gs_bank.action_bank_check_act_window
+#: model:ir.model.fields.selection,name:gs_bank.selection__account_payment__type_transaction__check
+#: model:ir.model.fields.selection,name:gs_bank.selection__account_payment_register__type_transaction__check
+#: model:ir.model.fields.selection,name:gs_bank.selection__bank__type_transaction__check
+#: model:ir.model.fields.selection,name:gs_bank.selection__wizard_report_bank_movements__type_transaction__check
+msgid "Cheque"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.actions.report,name:gs_bank.action_report_template_cheque_voucher
+msgid "Cheque Voucher"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.ui.menu,name:gs_bank.bank_check_menu
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_search
+msgid "Cheques"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.actions.act_window,help:gs_bank.action_bank_act_window
+msgid "Click to add new Bank Transaction"
+msgstr "Haga clic para añadir una nueva transacción bancaria"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__company_id
+msgid "Compania"
+msgstr "Compañia"
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "Compañia"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__create_uid
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__create_uid
+#: model:ir.model.fields,field_description:gs_bank.field_wizard_report_bank_movements__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__create_date
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__create_date
+#: model:ir.model.fields,field_description:gs_bank.field_wizard_report_bank_movements__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: gs_bank
+#: model:ir.actions.act_window,name:gs_bank.action_bank_credit_act_window
+#: model:ir.model.fields.selection,name:gs_bank.selection__account_payment__type_transaction__credit
+#: model:ir.model.fields.selection,name:gs_bank.selection__bank__type_transaction__credit
+#: model:ir.model.fields.selection,name:gs_bank.selection__bank_transaction_line__type_move__credit
+#: model:ir.model.fields.selection,name:gs_bank.selection__wizard_report_bank_movements__type_transaction__credit
+msgid "Credito"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.ui.menu,name:gs_bank.bank_credit_menu
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_search
+msgid "Creditos"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__account_id
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "Cuenta"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__analityc_account_id
+msgid "Cuenta Analitica"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_wizard_report_bank_movements__date_from
+msgid "Date From"
+msgstr "Fecha de Inicio"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_wizard_report_bank_movements__date_to
+msgid "Date To"
+msgstr "Fecha Final"
+
+#. module: gs_bank
+#: model_terms:ir.actions.act_window,help:gs_bank.action_bank_check_act_window
+msgid "De click para agregar un nuevo cheque."
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.actions.act_window,help:gs_bank.action_bank_credit_act_window
+msgid "De click para agregar un nuevo credito."
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.actions.act_window,help:gs_bank.action_bank_debit_act_window
+msgid "De click para agregar un nuevo debito."
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.actions.act_window,help:gs_bank.action_bank_deposit_act_window
+msgid "De click para agregar un nuevo deposito."
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.actions.act_window,help:gs_bank.action_bank_transference_act_window
+msgid "De click para agregar una nueva transferencia."
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.actions.act_window,name:gs_bank.action_bank_debit_act_window
+#: model:ir.model.fields.selection,name:gs_bank.selection__account_payment__type_transaction__debit
+#: model:ir.model.fields.selection,name:gs_bank.selection__account_payment_register__type_transaction__debit
+#: model:ir.model.fields.selection,name:gs_bank.selection__bank__type_transaction__debit
+#: model:ir.model.fields.selection,name:gs_bank.selection__bank_transaction_line__type_move__debit
+#: model:ir.model.fields.selection,name:gs_bank.selection__wizard_report_bank_movements__type_transaction__debit
+msgid "Debito"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__type_move
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "Debito/Credito"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.ui.menu,name:gs_bank.bank_debit_menu
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_search
+msgid "Debitos"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.actions.act_window,name:gs_bank.action_bank_deposit_act_window
+#: model:ir.model.fields.selection,name:gs_bank.selection__account_payment__type_transaction__deposit
+#: model:ir.model.fields.selection,name:gs_bank.selection__bank__type_transaction__deposit
+#: model:ir.model.fields.selection,name:gs_bank.selection__wizard_report_bank_movements__type_transaction__deposit
+msgid "Deposito"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.ui.menu,name:gs_bank.bank_deposit_menu
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_search
+msgid "Depositos"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__desription
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "Descripcion"
+msgstr ""
+
+#. module: gs_bank
+#: code:addons/gs_bank/report/report_bank_accounts_xls.py:0
+#, python-format
+msgid "Descripción"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__name
+msgid "Description"
+msgstr "Descripción"
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.wizard_report_bank_movements_wizard
+msgid "Desde"
+msgstr ""
+
+#. module: gs_bank
+#: code:addons/gs_bank/report/report_bank_accounts_xls.py:0
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_search
+#: model_terms:ir.ui.view,arch_db:gs_bank.wizard_report_bank_movements_wizard
+#, python-format
+msgid "Diario"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__journal_id
+msgid "Diario Contable"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__display_name
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__display_name
+#: model:ir.model.fields,field_description:gs_bank.field_wizard_report_bank_movements__display_name
+msgid "Display Name"
+msgstr "Nombre a Mostrar"
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "Elaborador Por"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__partner_id
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "Empresa"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_form
+msgid "Establecer a borrador"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_search
+msgid "Estado"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__analityc_tag_id
+msgid "Etiqueta Analitica"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.wizard_report_bank_movements_wizard
+msgid "Export XLSX"
+msgstr "Exportar XLSX"
+
+#. module: gs_bank
+#: code:addons/gs_bank/report/report_bank_accounts_xls.py:0
+#: model:ir.model.fields,field_description:gs_bank.field_bank__move_date
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_search
+#, python-format
+msgid "Fecha"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Socios)"
+
+#. module: gs_bank
+#: model:ir.model.fields,help:gs_bank.field_bank__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__has_message
+msgid "Has Message"
+msgstr "Tiene Mensaje"
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.wizard_report_bank_movements_wizard
+msgid "Hasta"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__id
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__id
+#: model:ir.model.fields,field_description:gs_bank.field_wizard_report_bank_movements__id
+msgid "ID"
+msgstr "Identificación"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,help:gs_bank.field_bank__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad de excepción."
+
+#. module: gs_bank
+#: model:ir.model.fields,help:gs_bank.field_bank__message_needaction
+#: model:ir.model.fields,help:gs_bank.field_bank__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcada, nuevos mensajes requieren su atención."
+
+#. module: gs_bank
+#: model:ir.model.fields,help:gs_bank.field_bank__message_has_error
+#: model:ir.model.fields,help:gs_bank.field_bank__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcada, algunos mensajes tienen un error de entrega."
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__amount
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "Importe"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_form
+msgid "Imprimir Cheque"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: gs_bank
+#: model:ir.model,name:gs_bank.model_account_journal
+#: model:ir.model.fields,field_description:gs_bank.field_wizard_report_bank_movements__journal_id
+msgid "Journal"
+msgstr "Diario"
+
+#. module: gs_bank
+#: model:ir.model,name:gs_bank.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank____last_update
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line____last_update
+#: model:ir.model.fields,field_description:gs_bank.field_wizard_report_bank_movements____last_update
+msgid "Last Modified on"
+msgstr "Última Modificación él"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__write_uid
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__write_uid
+#: model:ir.model.fields,field_description:gs_bank.field_wizard_report_bank_movements__write_uid
+msgid "Last Updated by"
+msgstr "Última Actualización por"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__write_date
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__write_date
+#: model:ir.model.fields,field_description:gs_bank.field_wizard_report_bank_movements__write_date
+msgid "Last Updated on"
+msgstr "Última Actualización en"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Archivo Principal"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega de mensaje"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: gs_bank
+#: code:addons/gs_bank/report/report_bank_accounts_xls.py:0
+#: model:ir.model.fields,field_description:gs_bank.field_bank__currency_id
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_search
+#, python-format
+msgid "Moneda"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_account_move_line__currency_movement_id
+msgid "Moneda de Movimiento"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_account_move_line__amount_in_currency
+msgid "Monto en Moneda"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__movement_id
+msgid "Movement"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_form
+msgid "Movimientos"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.actions.report,name:gs_bank.action_employee_bank_movements_report_xls
+#: model:ir.ui.menu,name:gs_bank.bank_root_menu
+msgid "Movimientos Bancarios"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: gs_bank
+#: code:addons/gs_bank/models/bank.py:0
+#, python-format
+msgid "New"
+msgstr "Nuevo"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite para la próxima actividad"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la próxima actividad"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__activity_type_id
+msgid "Next Activity Type"
+msgstr "Siguiente tipo de actividad"
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "No. Cheque"
+msgstr ""
+
+#. module: gs_bank
+#: code:addons/gs_bank/report/report_bank_accounts_xls.py:0
+#, python-format
+msgid "Nombre"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de Acciones"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de Errores"
+
+#. module: gs_bank
+#: model:ir.model.fields,help:gs_bank.field_bank__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: gs_bank
+#: model:ir.model.fields,help:gs_bank.field_bank__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: gs_bank
+#: model:ir.model.fields,help:gs_bank.field_bank__message_unread_counter
+msgid "Number of unread messages"
+msgstr "Número de mensajes no leídos"
+
+#. module: gs_bank
+#: code:addons/gs_bank/report/report_bank_accounts_xls.py:0
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+#, python-format
+msgid "Pagado A"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__paid_to_id
+msgid "Pagar a"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model,name:gs_bank.model_account_payment
+msgid "Payments"
+msgstr "Pagos"
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "Recibido Por"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model,name:gs_bank.model_account_payment_register
+msgid "Register Payment"
+msgstr "Registrar pago"
+
+#. module: gs_bank
+#: model:ir.actions.act_window,name:gs_bank.wizard_report_bank_movements_wizard_action
+#: model:ir.ui.menu,name:gs_bank.bank_report_menu
+msgid "Reporte Movimientos Bancarios"
+msgstr ""
+
+#. module: gs_bank
+#: code:addons/gs_bank/report/report_bank_accounts_xls.py:0
+#: model_terms:ir.ui.view,arch_db:gs_bank.wizard_report_bank_movements_wizard
+#, python-format
+msgid "Reporte de Movimientos Bancarios"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_account_payment__sequence_generated
+msgid "Secuencia Generada"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_account_bank_statement_import_journal_creation__cheq_sequence_id
+#: model:ir.model.fields,field_description:gs_bank.field_account_journal__cheq_sequence_id
+msgid "Secuencia de Cheques"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_account_bank_statement_import_journal_creation__credit_sequence_id
+#: model:ir.model.fields,field_description:gs_bank.field_account_journal__credit_sequence_id
+msgid "Secuencia de Creditos"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_account_bank_statement_import_journal_creation__debit_sequence_id
+#: model:ir.model.fields,field_description:gs_bank.field_account_journal__debit_sequence_id
+msgid "Secuencia de Debitos"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_account_bank_statement_import_journal_creation__deposit_sequence_id
+#: model:ir.model.fields,field_description:gs_bank.field_account_journal__deposit_sequence_id
+msgid "Secuencia de Depositos"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_account_bank_statement_import_journal_creation__transference_sequence_id
+#: model:ir.model.fields,field_description:gs_bank.field_account_journal__transference_sequence_id
+msgid "Secuencia de Transferencias"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__sequence_generated
+msgid "Sequence Generated"
+msgstr "Secuencia generada"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_account_payment_register__sequence_number
+msgid "Sequence Number"
+msgstr "Número de secuencia"
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_account_journal_form_seq
+msgid "Sequencias de Bancos"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.actions.act_window,help:gs_bank.action_bank_act_window
+#: model_terms:ir.actions.act_window,help:gs_bank.action_bank_check_act_window
+#: model_terms:ir.actions.act_window,help:gs_bank.action_bank_credit_act_window
+#: model_terms:ir.actions.act_window,help:gs_bank.action_bank_debit_act_window
+#: model_terms:ir.actions.act_window,help:gs_bank.action_bank_deposit_act_window
+#: model_terms:ir.actions.act_window,help:gs_bank.action_bank_transference_act_window
+msgid "Something about"
+msgstr "Algo acerca de"
+
+#. module: gs_bank
+#: model:ir.model.fields,help:gs_bank.field_bank__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado en función de las actividades\n"
+"Atrasada: La fecha de vencimiento ya ha pasado\n"
+"Hoy: La fecha de la actividad es hoy\n"
+"Planificada: Actividades futuras."
+
+#. module: gs_bank
+#: code:addons/gs_bank/report/report_bank_accounts_xls.py:0
+#: model:ir.model.fields,field_description:gs_bank.field_bank__currency_rate
+#, python-format
+msgid "Tasa de Cambio"
+msgstr ""
+
+#. module: gs_bank
+#: code:addons/gs_bank/report/report_bank_accounts_xls.py:0
+#: model:ir.model.fields,field_description:gs_bank.field_account_payment__type_transaction
+#: model:ir.model.fields,field_description:gs_bank.field_account_payment_register__type_transaction
+#: model:ir.model.fields,field_description:gs_bank.field_bank__type_transaction
+#: model:ir.model.fields,field_description:gs_bank.field_wizard_report_bank_movements__type_transaction
+#, python-format
+msgid "Tipo de Transaccion"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank_transaction_line__parent_type_transaction
+msgid "Tipo de Transaccion Padre"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.wizard_report_bank_movements_wizard
+msgid "Tipo de Transacción"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_search
+msgid "Tipo de movimiento"
+msgstr ""
+
+#. module: gs_bank
+#: code:addons/gs_bank/report/report_bank_accounts_xls.py:0
+#: model:ir.model.fields,field_description:gs_bank.field_bank__total_amount
+#, python-format
+msgid "Total"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__total_credit
+msgid "Total Credito"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__total_debit
+msgid "Total Debito"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__total_transaction
+msgid "Total Transaction"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__line_ids
+msgid "Transacciones"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.actions.act_window,name:gs_bank.action_bank_transference_act_window
+#: model:ir.model.fields.selection,name:gs_bank.selection__account_payment__type_transaction__transference
+#: model:ir.model.fields.selection,name:gs_bank.selection__account_payment_register__type_transaction__transference
+#: model:ir.model.fields.selection,name:gs_bank.selection__bank__type_transaction__transference
+#: model:ir.model.fields.selection,name:gs_bank.selection__wizard_report_bank_movements__type_transaction__transference
+msgid "Transferencia"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.ui.menu,name:gs_bank.bank_transference_menu
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_search
+msgid "Transferencias"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,help:gs_bank.field_bank__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de la actividad de excepción registrada"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_unread
+msgid "Unread Messages"
+msgstr "Mensajes no Leídos"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "Contador de Mensajes no Leídos"
+
+#. module: gs_bank
+#: model:ir.model.fields.selection,name:gs_bank.selection__bank__state__done
+msgid "Validado"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_form
+msgid "Validar"
+msgstr ""
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del Sitio Web"
+
+#. module: gs_bank
+#: model:ir.model.fields,help:gs_bank.field_bank__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de Comunicación del Sitio Web"
+
+#. module: gs_bank
+#: model:ir.model,name:gs_bank.model_wizard_report_bank_movements
+msgid "Wizard Report Bank Movements"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_form
+msgid "bank_form"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_search
+msgid "bank_search"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_tree
+msgid "bank_tree"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "de"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.report_template_cheque_voucher
+msgid "del"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.view_bank_form
+msgid "name"
+msgstr ""
+
+#. module: gs_bank
+#: model_terms:ir.ui.view,arch_db:gs_bank.wizard_report_bank_movements_wizard
+msgid "or"
+msgstr "o"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_account_payment_register__sequence_id
+msgid "sequence id"
+msgstr "identificador de secuencia"
+
+#. module: gs_bank
+#: model:ir.model.fields,field_description:gs_bank.field_bank__state
+msgid "state"
+msgstr "estado"

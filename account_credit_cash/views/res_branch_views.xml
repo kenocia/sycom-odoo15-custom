@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- Form -->
+    <record id="branch_res_branch_view_form" model="ir.ui.view">
+        <field name="name">res.branch.form</field>
+        <field name="model">res.branch</field>
+        <field name="inherit_id" ref="branch.branch_res_branch_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//group" position="before">
+                <div name="buttons">
+                    <button
+                        class="oe_inline oe_stat_button"
+                        name="%(account.action_account_journal_form)d"
+                        type="action"
+                        context="{'search_default_branch_id': active_id}"
+                        icon="fa-money">
+                        <field name="journals_count" widget="statinfo"/>
+                    </button>
+                </div>
+            </xpath>
+
+            <xpath expr="//group" position="after">
+                <notebook>
+                    <page string="Diarios" name="journals">
+                        <field name="journal_ids" widget="many2many" domain="[('branch_id','=', False)]"/>
+                    </page>
+                </notebook>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

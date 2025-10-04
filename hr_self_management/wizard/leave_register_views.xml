@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="leave_register_form_view" model="ir.ui.view">
+        <field name="name">leave.register.form.view</field>
+        <field name="model">leave.register</field>
+        <field name="arch" type="xml">
+            <form string="Registro de ausencias">
+                <sheet>
+                    <group string="Datos de empleado">
+                        <group>
+                            <field name="employee_id" options="{'no_create': True,'no_open': True}" required="1"/>
+                        </group>
+                        <group>
+                            <field name="password" password="True" attrs="{'invisible':[('employee_id','=',None)],'required':[('employee_id','!=',None)]}"/>
+                        </group>
+                    </group>
+                    <group string="Datos de la ausencia">
+                        <field name="leave_type_request_unit" invisible="0"/>
+                        <group>
+                            <field name="leave_type_id" options="{'no_create': True,'no_open': True}" required="1"/>
+                        </group>
+                        <group>
+                            <label for="request_date_from" string="Fechas" id="label_dates"/>
+                            <div>
+                                <field name="date_from" invisible="1" widget="daterange"/>
+                                <field name="date_to" invisible="1"/>
+                                <div class="o_row o_row_readonly">
+                                    <span class="oe_inline" attrs="{'invisible': ['|', ('request_unit_half', '=', True), ('request_unit_hours', '=', True)]}">
+                                        Desde
+                                    </span>
+                                    <field name="request_date_from" class="oe_inline" nolabel="1" attrs="{'required': ['|', ('date_from', '=', False), ('date_to', '=', False)]}" widget="daterange" options="{'related_end_date': 'request_date_to'}"/>
+                                    <span class="oe_inline" attrs="{'invisible': ['|', ('request_unit_half', '=', True), ('request_unit_hours', '=', True)]}">
+                                        Hasta
+                                    </span>
+                                    <field name="request_date_to" class="oe_inline" attrs="{'invisible': ['|', ('request_unit_half', '=', True), ('request_unit_hours', '=', True)], 'required': ['|', ('date_from', '=', False), ('date_to', '=', False)]}" widget="daterange" options="{'related_start_date': 'request_date_from'}"/>
+                                    <field name="request_date_from_period" class="oe_inline" string="In" options="{'horizontal': True}" attrs="{'required': [('request_unit_half', '=', True)],'invisible': [('request_unit_half', '=', False)]}"/>
+                                </div>
+                                <div class="o_row o_row_readonly oe_edit_only" style="margin-left: -2px;">
+                                    <field name="request_unit_half" attrs="{'invisible': [('leave_type_request_unit', '=', 'day')]}"/>
+                                    <label for="request_unit_half" attrs="{'invisible': [('leave_type_request_unit', '=', 'day')]}"/>
+                                    <field name="request_unit_hours" attrs="{'invisible': [('leave_type_request_unit', '!=', 'hour')]}" class="ml-5"/>
+                                    <label for="request_unit_hours" attrs="{'invisible': [('leave_type_request_unit', '!=', 'hour')]}"/>
+
+                                    <field name="request_unit_custom" invisible="1" attrs="{}" class="ml-5"/>
+                                    <label for="request_unit_custom" invisible="1"/>
+                                </div>
+                                <div class="o_row o_row_readonly">
+                                    <label for="request_hour_from" string="Desde" attrs="{'invisible': [('request_unit_hours', '=', False)]}"/>
+                                    <field name="request_hour_from" attrs="{'required': [('request_unit_hours', '=', True)],'invisible': [('request_unit_hours', '=', False)]}"/>
+                                    <label for="request_hour_to" string="Hasta" attrs="{'invisible': [('request_unit_hours', '=', False)]}"/>
+                                    <field name="request_hour_to" attrs="{'required': [('request_unit_hours', '=', True)],'invisible': [('request_unit_hours', '=', False)]}"/>
+                                </div>
+                            </div>
+                            <label for="number_of_days" string="Duration" attrs="{'invisible': [('request_unit_half', '=', True), ('leave_type_request_unit', '!=', 'hour')]}"/>
+                            <div name="duration_display">
+                                <div class="o_row">
+                                    <div attrs="{'invisible': ['|', ('request_unit_half', '=', True), ('request_unit_hours', '=', True)]}" class="o_row">
+                                        <field name="number_of_days_display" nolabel="1" readonly="1" class="oe_inline"/>
+                                        <span>Días</span>
+                                    </div>
+                                    <div class="o_row" invisible="1">
+                                        <field name="number_of_days" nolabel="1" class="oe_inline"/>
+                                        <span>Días</span>
+                                    </div>
+                                    <div attrs="{'invisible': [('leave_type_request_unit', '!=', 'hour')]}" class="o_row">
+                                        <field name="number_of_hours_text" nolabel="1" class="oe_inline"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="description" required="1"/>
+                        </group>
+                    </group>
+                    
+                </sheet>
+                <footer>
+                    <button string="Registrar" name="register_leave" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_leave_register" model="ir.actions.act_window">
+        <field name="name">Registro de ausencia</field>
+        <field name="res_model">leave.register</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="leave_register_form_view"/>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

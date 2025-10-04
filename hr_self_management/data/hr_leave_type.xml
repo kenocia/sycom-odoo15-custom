@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data noupdate="1">
+        <record id="leave_type_vacations" model="hr.leave.type">
+            <field name="name">Vacaciones</field>
+            <field name="leave_validation_type">hr</field>
+            <field name="requires_allocation">no</field>
+            <field name="request_unit">day</field>
+            <field name="time_type">leave</field>
+            <field name="color">4</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,23 @@
+<odoo>
+    <record model="ir.ui.view" id="view_account_journal_form_seq">
+        <field name="name">account.journal.seq</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[last()]" position="after">
+                <page string="Sequencias de Bancos">
+                    <group>
+                        <group>
+                            <field name="debit_sequence_id"/>
+                            <field name="credit_sequence_id"/>
+                            <field name="transference_sequence_id"/>
+                            <field name="deposit_sequence_id"/>
+                            <field name="cheq_sequence_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

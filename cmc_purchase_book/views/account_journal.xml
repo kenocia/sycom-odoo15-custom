@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hn_sar_account_journal_inh_form_view" model="ir.ui.view">
+        <field name="name">hn.sar.account.journal.inh.form.view</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page//field[@name='code']" position="after">
+                <field name="exclude_for_purchase_book" attrs="{'invisible': [('type', '!=', 'purchase')]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

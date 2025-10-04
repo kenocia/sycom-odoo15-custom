@@ -1,0 +1,17 @@
+<odoo>
+    <record id="form_campos_activos" model="ir.ui.view">
+      <field name="model">account.asset</field>
+      <field name="name">Account Asset Form View</field>
+      <field name="inherit_id" ref="account_asset.view_account_asset_form"/>
+      <field name="arch" type="xml">
+      <xpath expr="//field[@name='currency_id']" position="after">
+        <field name="serie_activo"/>
+        <field name="marca_activo"/>
+        <field name="modelo_activo"/>
+        <field name="asignado_a"/>
+        <field name="departamento"/>
+        <field name="localidad"/>
+      </xpath>  
+      </field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <menuitem id="bank_menu" name="Banco" parent="account_accountant.menu_accounting" sequence="3"/>
+
+    <menuitem id="bank_root_menu" name="Movimientos Bancarios" action="action_bank_act_window" parent="bank_menu" sequence="1"/>    
+    <menuitem id="bank_debit_menu" name="Debitos" action="action_bank_debit_act_window" parent="bank_menu" sequence="2"/>    
+    <menuitem id="bank_credit_menu" name="Creditos" action="action_bank_credit_act_window" parent="bank_menu" sequence="3"/>    
+    <menuitem id="bank_transference_menu" name="Transferencias" action="action_bank_transference_act_window" parent="bank_menu" sequence="4"/>    
+    <menuitem id="bank_deposit_menu" name="Depositos" action="action_bank_deposit_act_window" parent="bank_menu" sequence="5"/>    
+    <menuitem id="bank_check_menu" name="Cheques" action="action_bank_check_act_window" parent="bank_menu" sequence="6"/>    
+    <menuitem id="bank_report_menu" name="Reporte Movimientos Bancarios" action="wizard_report_bank_movements_wizard_action" parent="bank_menu" sequence="7"/>    
+
+</odoo>

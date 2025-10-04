@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+	<record id="overtime_approval_work_schedule_form_view" model="ir.ui.view">
+		<field name="name">overtime.approval.work.schedule.form.view</field>
+		<field name="model">overtime.approval.work.schedule</field>
+		<field name="arch" type="xml">
+		<form string="Aprobación de horas extra horario de trabajo">
+			<header>
+				<button name="action_confirm" type="object" string="Confirmar" attrs="{'invisible': [('state', '!=', 'draft')]}" groups="overtime_approval.overtime_approval_user_group"/>
+				<button name="action_done" type="object" string="Aprobar" attrs="{'invisible': [('state' ,'!=', 'confirm')]}" groups="overtime_approval.overtime_approval_admin_group"/>
+				<button name="action_cancel" type="object" string="Cancelar" attrs="{'invisible': [('state' ,'!=', 'confirm')]}" groups="overtime_approval.overtime_approval_admin_group"/>
+				<button name="action_draft" type="object" string="Restablecer a borrador" attrs="{'invisible': [('state', 'in', ('draft','apply'))]}" groups="overtime_approval.overtime_approval_root_group"/>
+				<button name="apply_assignment" type="object" string="Aplicar" attrs="{'invisible': [('state', '!=', 'done')]}" groups="overtime_approval.overtime_approval_admin_group"/>
+				<button 
+                    name="clean_extra_hour" 
+                    type="object" 
+                    string="Limpiar horas extras" 
+                    help="Eliminara todos las reglas de horas extras parametrizados en el contrato y los pasara al historico de beneficios y deducciones." 
+                    attrs="{'invisible': [('state', '!=', 'done')]}" 
+                    groups="overtime_approval.overtime_approval_user_group"/>
+				<button 
+                    name="process_file" 
+                    type="object" 
+                    string="Importar horas" 
+                    attrs="{'invisible': [('state', '!=', 'draft')]}" 
+                    groups="overtime_approval.overtime_approval_user_group"/>
+				<field name="state" widget="statusbar"/>
+			</header>
+			<sheet>
+                <div class="oe_title">
+                    <h1>
+                        <field name="name" placeholder="Horas extra periodo ..." attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                    </h1>
+                </div>
+				<group>
+					<group string="Importar empleados">
+						<field name="file" required="1" attrs="{'readonly':[('state', '!=', 'draft')]}"/>
+					</group>
+				</group>
+				<group>
+					<group string="Pago programado">
+						<field name="schedule_pay" required="True" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+					</group>
+					<group string="Aplicar">
+						<field name="apply_in" attrs="{'invisible': [('schedule_pay', '!=', 'bi-weekly')], 'required': [('schedule_pay', '==', 'bi-weekly')], 'readonly':[('state', '!=', 'draft')]}"  />
+						<field name="apply_in_week" attrs="{'invisible': [('schedule_pay', '!=', 'weekly')], 'required':[('schedule_pay', '!=', 'weekly')], 'readonly':[('state', '!=', 'draft')]}" />
+						<field name="start_date" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+					</group>
+				</group>
+				<notebook>
+					<page string="Horas extras registradas">
+						<field name="line_ids" attrs="{'readonly': [('state', '!=', 'draft')]}">
+							<tree editable="bottom">
+                                <button name="action_overtime_hours_detail" type="object" icon="fa-external-link"/>
+								<field name="employee_id" options="{'no_create': true, 'no_open': true}"/>
+								<field name="quantity_25" sum="total"/>
+								<field name="quantity_50" sum="total"/>
+								<field name="quantity_75" sum="total"/>
+								<field name="amount_25" optional="hide" sum="total"/>
+								<field name="amount_50" optional="hide" sum="total"/>
+								<field name="amount_75" optional="hide" sum="total"/>
+								<field name="amount_total" optional="hide" sum="total"/>
+							</tree>
+						</field>
+					</page>
+                    <page string="Horas extras aprobadas">
+						<field name="approved_ids" attrs="{'readonly': [('state', '!=', 'confirm')]}">
+							<tree editable="bottom" create="false" delete="false">
+								<field name="employee_id" readonly="True" options="{'no_create': true, 'no_open': true}"/>
+								<field name="quantity_25" sum="total"/>
+								<field name="quantity_50" sum="total"/>
+								<field name="quantity_75" sum="total"/>
+								<field name="amount_25" optional="hide" sum="total"/>
+								<field name="amount_50" optional="hide" sum="total"/>
+								<field name="amount_75" optional="hide" sum="total"/>
+								<field name="amount_total" optional="hide" sum="total"/>
+							</tree>
+						</field>
+					</page>
+				</notebook>
+			</sheet>
+			<div class="oe_chatter">                             
+				<field name="message_ids" widget="mail_thread"/>
+			</div>
+			</form>
+		</field>
+	</record>
+
+	<record id="overtime_approval_work_schedule_tree_view" model="ir.ui.view">
+		<field name="name">overtime.approval.work.schedule.tree.view</field>
+		<field name="model">overtime.approval.work.schedule</field>
+		<field name="arch" type="xml">
+			<tree>
+				<field name="name"/>
+				<field name="schedule_pay"/>
+				<field name="start_date"/>
+				<field name="state" widget="badge" decoration-success="state == 'apply'" decoration-primary="state == 'done'" decoration-danger="state == 'cancel'"  decoration-muted="state == 'draft'"/>
+			</tree>
+		</field>
+	</record>
+
+    <record id="overtime_approval_work_schedule_action" model="ir.actions.act_window">
+		<field name="name">Aprobación de horas extra Horario de trabajo</field>
+		<field name="res_model">overtime.approval.work.schedule</field>
+		<field name="view_mode">tree,form</field>
+	</record>
+</odoo>

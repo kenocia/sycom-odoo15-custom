@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<data>
+        <menuitem 
+			id="overtime_approval_category_menu" 
+			name="Aprobación de horas extra" 
+			sequence="6" 
+			parent="hr.menu_human_resources_configuration"
+		/>
+
+		<menuitem 
+			id="overtime_approval_menu" 
+			name="Aprobación de horas extra horario de trabajo" 
+			sequence="2" 
+			parent="overtime_approval_category_menu"
+			action="overtime_approval.overtime_approval_work_schedule_action"
+			groups="overtime_approval.overtime_approval_user_group"
+		/>
+
+		<menuitem 
+			id="config_overtime_hours_menu" 
+			name="Horas Extras" 
+			sequence="4" 
+			parent="payroll_hn.payroll_hn_menu_category"
+			action="overtime_approval.config_overtime_hours_action"
+		/>
+    </data>
+</odoo>

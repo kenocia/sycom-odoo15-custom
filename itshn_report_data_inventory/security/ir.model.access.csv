@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_report_data_inventory_user,itshn.report.data.inventory user,model_itshn_report_data_inventory,,1,1,1,1

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hn_sar_dmc_book,cmc_dmc_book.access_hn_sar_dmc_book,model_sar_dmc_book,base.group_user,1,1,1,1
+access_hn_sar_dmc_book_lines,cmc_dmc_book.access_hn_sar_dmc_book_lines,model_dmc_book_line,base.group_user,1,1,1,1

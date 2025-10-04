@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+	<!--VISTA TREE ISR LINES-->
+	<record id="hn_isr_lines_tree_view" model="ir.ui.view">
+		<field name="name">hn.isr.lines.tree.view</field>
+		<field name="model">hn.isr.line</field>
+		<field name="arch" type="xml">
+			 <tree string="Facturas" delete="0" create="0" edit="0">
+				<field name="employee_id" options="{'no_create': True}" optional="show" readonly="1"/>
+				<field name="contract_id" options="{'no_create': True}" optional="hide" readonly="1"/>
+				<field name="branch_name" options="{'no_create': True}" optional="hide" readonly="1"/>
+				<field name="wage" optional="show" string="Salario Mensual" sum="Total" readonly="1"/>
+				<field name="months_worked" optional="hide" readonly="1"/>
+				<field name="his_months_worked" optional="hide" readonly="1"/>
+				<field name="months_to_divide" optional="hide" readonly="0"/>
+				<field name="total_incomes" optional="show" sum="Total" readonly="1"/>
+				<field name="other_income" optional="show" sum="Total" readonly="1"/>
+				<field name="net_salary" optional="hide" sum="Total" readonly="1"/>
+				<field name="medical_expense" optional="hide" readonly="1"/>
+				<field name="amount_rap" optional="hide" sum="Total" readonly="1"/>
+				<field name="amount_ivm" optional="hide" sum="Total" readonly="1"/>
+				<field name="amount_membership" optional="hide" sum="Total" readonly="1"/>
+				<field name="other_expenses" optional="hide" sum="Total" readonly="1"/>
+				<field name="total_base" readonly="1" optional="show" sum="Total"/>
+				<field name="total_tax" readonly="1" optional="hide" sum="Total"/>
+				<field name="total_detained" readonly="0" optional="hide"/>
+				<field name="isr_fee" optional="show" sum="Total" readonly="1"/>
+			</tree>
+		</field>
+	</record>
+
+	<!-- Accion ISR LINES TREE-->
+
+	<record id="hn_isr_lines_tree_view_table_action" model="ir.actions.act_window">
+		<field name="name">Lineas de tabla ISR</field>
+		<field name="res_model">hn.isr.line</field>
+		<field name="view_mode">tree</field>
+		<field name="domain"> [('parent_id', '=', active_id)]</field>
+		<field name="view_id" ref="hn_isr_lines_tree_view"/>
+	</record>
+
+
+	<!-- WIZARD ASSING VIEW ISR TABLE-->
+
+	<record id="hr_hn_isr_assign_form_view" model="ir.ui.view">
+        <field name="name">hr.hn.isr.assign.form.view</field>
+        <field name="model">hr.hn.isr.assign</field>
+        <field name="arch" type="xml">
+            <form string="Asignar ISR a empleados">
+                <separator string="Departamento" colspan="2"/>
+                <div class="o_row">
+                    <p class="text-muted w-50">Establece un departamento específico si desea seleccionar todos los empleados de este departamento (y subdepartamentos) a la vez.</p>
+                    <field name="department_id" options="{'no_create': true, 'no_open': true}" nolabel="1"/>
+                </div>
+				<separator string="Pago Programado" colspan="2"/>
+                <div class="o_row">
+                    <p class="text-muted w-50">Establezca un Pago Programado específico si desea seleccionar todos los empleados de este Pago Programado a la vez.</p>
+                    <field name="schedule_pay" required="True" nolabel="1"/>
+                </div>
+				<separator string="Aplicar en" colspan="2" attrs="{'invisible':[('schedule_pay','!=','bi-weekly')]}"/>
+                <div class="o_row" attrs="{'invisible':[('schedule_pay','!=','bi-weekly')]}">
+                    <p class="text-muted w-50">Establezca en cual quincena desea aplicar la deducción.</p>
+                    <field name="apply_in" nolabel="1" attrs="{'required':[('schedule_pay','=','bi-weekly')]}"/>
+                </div>
+                <separator string="Empleados"/>
+                <field name="employee_ids" nolabel="1">
+                    <tree>
+                        <field name="name"/>
+                        <field name="work_email"/>
+                        <field name="department_id"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Asignar" name="action_assign" type="object" class="oe_highlight" data-hotkey="q"/>
+                    <button string="Cancelar" class="btn btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_hn_isr_assign_action" model="ir.actions.act_window">
+        <field name="name">Asignar isr a empleados</field>
+        <field name="res_model">hr.hn.isr.assign</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="hr_hn_isr_assign_form_view"/>
+        <field name="target">new</field>
+    </record>
+
+	<!-- Action hr.contract -->
+    <record id="action_isr_contract" model="ir.actions.act_window">
+        <field name="name">Contratos</field>
+        <field name="res_model">hr.contract</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="domain"> [('isr_id', '=', active_id)]</field>
+    </record>
+
+    <!-- vista form de isr -->
+	<record id="hn_isr_form_view" model="ir.ui.view">
+		<field name="name">hn.isr.form.view</field>
+		<field name="model">hr.hn.isr</field>
+		<field name="arch" type="xml">
+			<form string="ISR">
+				<header>
+					<button name="action_active" type="object" string="Activar" class="oe_highlight" attrs="{'invisible':['|', ('state','=','active'), ('isr_line_ids','=', [])]}"/>
+					<button name="action_draft" type="object" string="Desactivar" attrs="{'invisible':[('state','!=','active')]}"/>
+					<button name="get_isr_table" type="object" string="Recalcular Lineas" attrs="{'invisible':[('isr_line_ids','!=', [])]}"/>
+					<button name="delete_lines" type="object" string="Borrar Lineas" attrs="{'invisible':[('isr_line_ids','=', [])]}"/>
+					<button name="%(payroll_hn.hr_hn_isr_assign_action)d" type="action" string="Asignar" attrs="{'invisible':[('state','=','draft')]}"/>
+					<field name="state" widget="statusbar"/>
+				</header>
+				<sheet>
+					<div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="%(action_isr_contract)d" icon="fa-th-list" type="action">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="contract_count"/></span>
+                                <span class="o_stat_text"> Contratos</span>
+                            </div>
+                        </button>
+
+						<button class="oe_stat_button" name="%(hn_isr_lines_tree_view_table_action)d" icon="fa-book" type="action">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Lineas ISR</span>
+                            </div>
+                        </button>
+                    </div>
+					<div class="oe_title">
+						<h1>
+							<field name="name" placeholder="ISR 2024" attrs="{'readonly':[('state','!=','draft')]}"/>
+						</h1>
+					</div>
+					<group>
+						<group string="ISR">
+							<field name="currency_id" invisible="1"/>
+							<field name="exempt_salary" widget="monetary" options="{'currency_field': 'currency_id'}" attrs="{'readonly':[('state','!=','draft')]}"/>
+							<field name="medical_expense" widget="monetary" options="{'currency_field': 'currency_id'}" attrs="{'readonly':[('state','!=','draft')]}"/>
+						</group>
+						<group string="Parametros">
+							<field name="range_ids" attrs="{'readonly':[('state','!=','draft')]}">
+								<tree editable="button">
+									<field name="currency_id" readonly="1" optional="hide"/>
+									<field name="amount_from" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+									<field name="amount_to" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+									<field name="rate" widget="percentage"/>
+								</tree>
+							</field>
+						</group>
+					</group>
+					<notebook>
+						<page name="Employees" string="Empleados">
+							<field name="isr_line_ids">
+								<tree editable="button" >
+									<field name="employee_id" options="{'no_create': True}" optional="show"/>
+									<field name="contract_id" options="{'no_create': True}" optional="hide"/>
+									<field name="branch_name" options="{'no_create': True}" optional="hide" readonly="1"/>
+									<field name="wage" optional="show" string="Salario Mensual" sum="Total"/>
+									<field name="months_worked" optional="hide" readonly="1"/>
+									<field name="his_months_worked" optional="hide" readonly="1"/>
+									<field name="months_to_divide" optional="hide" readonly="0"/>
+									<field name="total_incomes" optional="show" sum="Total"/>
+									<field name="other_income" optional="show" sum="Total"/>
+									<field name="net_salary" optional="hide" sum="Total"/>
+									<field name="medical_expense" optional="hide"/>
+									<field name="amount_rap" optional="hide" sum="Total"/>
+									<field name="amount_ivm" optional="hide" sum="Total"/>
+									<field name="amount_membership" optional="hide" sum="Total"/>
+									<field name="other_expenses" optional="hide" sum="Total"/>
+									<field name="total_base" readonly="1" optional="show" sum="Total"/>
+									<field name="total_tax" readonly="1" optional="hide" sum="Total"/>
+									<field name="total_detained" readonly="0" optional="hide"/>
+									<field name="isr_fee" optional="show" sum="Total" readonly="1"/>
+								</tree>
+							</field>
+						</page>
+					</notebook>
+				</sheet>
+
+
+				<div class="oe_chatter">                             
+					<field name="message_ids" widget="mail_thread"/>
+				</div>
+			</form>
+		</field>
+	</record>
+
+    <!-- vista tree de isr -->
+	<record id="hn_isr_tree_view" model="ir.ui.view">
+		<field name="name">hn.isr.tree.view</field>
+		<field name="model">hr.hn.isr</field>
+		<field name="arch" type="xml">
+			<tree>
+				<field name="name"/>
+				<field name="state" widget="badge" decoration-success="state == 'active'" decoration-primary="state == 'draft'"/>
+			</tree>
+		</field>
+	</record>
+
+    <!-- accion de isr -->
+    <record id="action_hn_isr" model="ir.actions.act_window">
+		<field name="name">ISR</field>
+		<field name="res_model">hr.hn.isr</field>
+		<field name="view_mode">tree,form</field>
+	</record>
+
+</odoo>

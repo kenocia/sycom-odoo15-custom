@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- <record model="ir.module.category" id="sar_purchase_book_permits">
+        <field name="name">Libro de Compras (SAR)</field>
+        <field name="description">Permisos del Libro de Compras (SAR)</field>
+    </record> -->
+
+    <record id="sar_purchase_book_set_draft_button" model="res.groups">
+        <field name="name">Botón de Borrador en el Libro de Compras</field>
+    </record>
+</odoo>

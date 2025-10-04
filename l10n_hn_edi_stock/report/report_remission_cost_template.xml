@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- valorizacion-->
+<template id="report_remission_document">
+    <t t-call="web.basic_layout">
+        <t t-set="o" t-value="doc.with_context(lang=doc.partner_id.lang)" />
+        <div class="page">
+            <div class="watermark">
+                <img t-att-src="'data:image/png;base64,%s' % to_text(o.company_id.logo)" style="position:absolute;max-height:270px;;opacity:0.15;margin-left:30px;margin-top:280px" />
+            </div>
+            <div class="header">
+                <div class="row" style="border-bottom: 2px solid black;">
+                    <div class="col-3" style="margin-top:20px">
+                        <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height:60px;display:block;" alt="Logo"/>
+                    </div>
+                    <div class="col-5" style="font-size:11px;">
+                        <br/>
+                        <b>
+                            <span style="font-size:12px;" t-field="o.company_id"/>
+                        </b>
+                        <br/>
+                        <span>R.T.N</span>
+                        <span t-field="o.company_id.vat"/>
+                        <br/>
+                        <span t-field="o.company_id.street"/>
+                        <br/>
+                        <span>Tel</span>
+                        <span t-field="o.company_id.phone"/>
+                    | 
+                        <span t-field="o.company_id.email"/>
+                        <br/>
+                    </div>
+                    <div class="col-4" style="text-align:right;margin-top:20px">
+                        <span style="font-size:18px;">
+                            <b>
+                                <span>REMISION</span>
+                                <br/>
+                                <span>No. </span>
+                                <span t-field="o.name"/>
+                            </b>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-5" style="margin-bottom:10px; font-size:small">
+                    <b>
+                        <span>Dirección de Entrega </span>
+                    </b>
+                    <br/>
+                    <span>Cliente: </span>
+                    <span t-field="o.partner_id"/>
+                    <br/>
+                    <span>Dirección: </span>
+                    <span t-field="o.partner_id.street"/>
+                    <br/>
+                    <span>Teléfono: </span>
+                    <span t-field="o.partner_id.phone"/>
+                    <br/>
+                </div>
+                <div class="col-6" style="margin-bottom:10px; font-size:small">
+                    <b>CAI:
+                        
+                        <b>
+                            <span t-field="o.serie_id.sequence_id.l10n_hn_edi_cai_id.name"/>
+                        </b>
+                        <br/>
+                    </b>
+                    <t t-set="min_range_number" t-value="'%s%s' % (o.serie_id.sequence_id.prefix, str(o.serie_id.sequence_id.l10n_hn_min_range_number))"/>
+                    <t t-set="max_range_number" t-value="'%s%s' % (o.serie_id.sequence_id.prefix, str(o.serie_id.sequence_id.l10n_hn_max_range_number))"/>
+                    <b>
+                        <span style="">Rango Autorizado</span>
+                    </b>
+                    <br/>
+                    <span>Desde:</span>
+                    <span t-esc="min_range_number"/>
+                    <span>Hasta:</span>
+                    <span t-esc="max_range_number"/>
+                    <br/>
+                    <span>Fecha limite de emisión:</span>
+                    <span t-field="o.serie_id.sequence_id.l10n_hn_edi_cai_id.authorization_end_date" />
+                    <br/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-5" style="margin-bottom:10px; font-size:small">
+                    <b><span>Motivo de Traslado</span></b><br/>
+                    <span>Motorista:</span>
+                    <span t-field="o.motorista"/><br/>
+                    <span>No. Placa:</span>
+                    <span t-field="o.placa"/><br/>
+                    <span>Marca:</span>
+                    <span t-field="o.marca"/><br/>
+                    <span>Color:</span>
+                    <span t-field="o.color"/>
+                </div>
+                 <div class="col-5" style="margin-bottom:10px; font-size:small">
+                     <b><span>Responsable:</span></b>
+                    <span t-field="o.responsable"/><br/>
+                    <b><span>Fecha:</span></b>
+                    <span t-field="o.date"/>
+                 </div>
+            </div>
+
+            <table class="table table-sm o_main_table" name="whtax_line_table">
+                <thead>
+                    <tr>
+                        <th name="th_producto" class="text-left"><span>Producto</span></th>
+                        <th name="th_cost" class="text-left"><span>Costo</span></th>
+                        <th name="th_cantidad" class="text-right"><span>Cantidad</span></th>
+                        <th name="th_total_linea" class="text-right"><span>Total</span></th> <!-- Nueva columna para el total por línea -->
+                    </tr>
+                </thead>
+                <tbody class="whtax_tbody">
+                    <t t-foreach="o.line_ids" t-as="line">
+                        <tr>
+                            <td><span t-field="line.product_id"/></td>
+                            <td><span t-field="line.cost"/></td>
+                            <td class="text-right"><span t-field="line.qty"/> <span t-field="line.product_uom_id"/></td>
+                            <td class="text-right">
+                                <span t-esc="'{:.2f}'.format(line.cost * line.qty)"/> <!-- Calculamos el total por línea -->
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+                <!--<tfoot>
+                    <tr>
+                        <td colspan="1" class="text-right"><strong>Total:</strong></td>
+                        <td class="text-right">
+                            <span t-esc="'{:.2f}'.format(sum(line.cost for line in o.line_ids))"/> 
+                        </td>
+                        <td class="text-right">
+                            <span t-esc="'{:.2f}'.format(sum(line.qty for line in o.line_ids))"/> 
+                        </td>
+                        <td class="text-right">
+                            <span t-esc="'{:.2f}'.format(sum(line.cost * line.qty for line in o.line_ids))"/>
+                        </td>
+                    </tr>
+                </tfoot>-->
+            </table>
+            <div style="text-align:center">
+                <span >***ULTIMA LINEA****</span>
+            </div>
+            <div class="row" style="margin-top:60px">
+                <div class="col-6" style="text-align:left;margin-left:30px">
+                    <span >_____________________________</span>
+                    <br/>
+                    <span >**Responsable de Bodega**</span>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="row" style="border-top: 1px solid black;">
+                    <div class="col-6" style="border: 1px solid black;margin-top:20px;font-size:20px;">
+                        <b><span>
+                            Comentarios y Anotaciones
+                        </span></b><br/>
+                        <span t-field="o.comentario"/>
+                    </div>
+                    <div class="col-6">
+                        <div class="row">
+                            <div class="col-8 text-right">
+                                <strong>Total Costo:</strong>
+                            </div>
+                            <div class="col-4 text-right">
+                                <span t-esc="'{:.2f}'.format(sum(line.cost for line in o.line_ids))"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-8 text-right">
+                                <strong>Total Cantidad:</strong>
+                            </div>
+                            <div class="col-4 text-right">
+                                <span t-esc="'{:.2f}'.format(sum(line.qty for line in o.line_ids))"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-8 text-right">
+                                <strong>Total:</strong>
+                            </div>
+                            <div class="col-4 text-right">
+                                <span t-esc="'{:.2f}'.format(sum(line.cost * line.qty for line in o.line_ids))"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="border-top: 1px solid black;margin-top:20px;">
+                    <div class="col-6 mt-1 text-left">
+                        <div t-if="report_type == 'pdf'">
+                            <span>Fecha: 
+                
+                                
+                                
+                                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y/%m/%d %H:%M %p')"/></span>
+                        </div>
+                    </div>
+                    <div class="col-6 mt-1 text-left"></div>
+                    <div class="col-6 mt-1 text-right">
+                 Page: 
+                 
+                        
+                        
+                        <span class="page"/> / 
+                 
+                        
+                        
+                        <span class="topage"/>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </t>
+</template>
+
+<template id="report_remission_cost">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="l10n_hn_edi_stock.report_remission_document" t-lang="doc.partner_id.lang"/>
+        </t>
+    </t>
+</template>
+
+</odoo>

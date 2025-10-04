@@ -1,0 +1,31 @@
+<odoo>
+  <data>
+    <record id="view_account_move_form" model="ir.ui.view">
+    <field name="name">Datos DMC</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='other_info']" position="after">
+        <page name="datos_dmc" string="Datos DMC" attrs="{'invisible': [['move_type','!=','in_invoice']]}">
+          <group>
+          <group string="Datos DMC" >
+            <field name="cai"/>
+            <field name="establecimiento"/>
+            <field name="punto_emision"/>
+            <field name="tipo_documento"/>
+            <field name="numeracion_correlativo"/>
+            <field name="compra_con_oce"/>
+            <field name="resolucion_oce"/>
+            <field name="fecha_de_resolucion"/>
+            <field name="tipo_documento_sar"/>
+            <field name="numero_de_dua"/>
+            <field name="numero_de_boletin"/>
+            <field name="incluir_en_dmc"/>
+          </group>
+          </group>
+        </page>
+      </xpath>
+    </field>
+    </record>
+  </data>
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View hr.self.management View Tree -->
+    <record id="view_hr_self_management_tree" model="ir.ui.view">
+        <field name="name">view.hr.self.management.tree</field>
+        <field name="model">hr.self.management</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action hr.self.management -->
+    <record id="action_hr_self_management" model="ir.actions.act_window">
+        <field name="name">Autogestión RRHH</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hr.self.management</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Autogestión RRHH
+            </p>
+        </field>
+    </record>
+
+</odoo>

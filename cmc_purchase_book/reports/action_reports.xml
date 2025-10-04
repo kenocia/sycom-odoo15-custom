@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="sar_purchase_book_excel_report_action" model="ir.actions.report">
+        <field name="name">Libro de Compras Excel</field>
+        <field name="model">sar.purchase.book</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">cmc_purchase_book.purchase_book_excel_report</field>
+        <field name="report_file">cmc_purchase_book.purchase_book_excel_report</field>
+        <field name="print_report_name">'Libro de Compras - %s' % (object.name or '')</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="sar_purchase_book_action" model="ir.actions.report">
+        <field name="name">Libro de Compras SAR</field>
+        <field name="model">sar.purchase.book</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">cmc_purchase_book.hn_sar_purchase_book_pdf_report</field>
+        <field name="binding_model_id" ref="cmc_purchase_book.model_sar_purchase_book"/>
+        <field name="print_report_name">'Libro de Compras - %s' % (object.name or '')</field>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="cmc_purchase_book.sar_purchase_book_paper_format"/>
+    </record>
+
+</odoo>

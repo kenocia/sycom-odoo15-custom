@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Inherit Form View to Modify it -->
+    <record id="hn_tax_inherit_form" model="ir.ui.view">
+        <field name="name">hn.account.tax.inherit</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='price_include']" position="after">
+                <field name="exempt_amount"/>
+                <field name="exonerated_amount"/>
+                <field name="taxed_amount_15"/>
+                <field name="taxed_amount_18"/>
+                <field name="taxed_boletin"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

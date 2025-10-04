@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem 
+        id="hr_self_management_root"
+        name="Autogestión"
+        sequence="1"
+        web_icon="hr_self_management,static/description/icon.png"
+    />
+    <menuitem 
+        id="rrhh_menu" 
+        name="RRHH" 
+        sequence="1" 
+        parent="hr_self_management_root"
+        action="action_hr_self_management"
+    />
+    <menuitem 
+        id="leaves_menu" 
+        name="Ausencias" 
+        sequence="2" 
+        parent="hr_self_management_root"
+    />
+    <menuitem 
+        id="register_leaves_menu" 
+        name="Registrar Ausencia" 
+        sequence="1" 
+        parent="leaves_menu"
+        action="action_leave_register"
+    />
+    <menuitem 
+        id="vacations_menu" 
+        name="Vacaciones" 
+        sequence="3" 
+        parent="hr_self_management_root"
+    />
+    <menuitem 
+        id="vacations_consult_menu" 
+        name="Consultar dias disponibles" 
+        sequence="1" 
+        parent="vacations_menu"
+        action="action_vacations_consult"
+    />
+</odoo>

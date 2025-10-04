@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="PayrollReport">
+        <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+            <style> table{ width: 100%; border-collapse: collapse;}</style>
+            <style> td, th {border: 1px solid #ddd;}</style>
+            <div class="input-container">
+                <div class="odoo-input">
+                    <input type="text" placeholder="Lote" id="lot_text" name="lot_text"/>
+                </div>
+                <button class="odoo-button" id="lot_search" name="lot_search">Buscar</button>
+                <button class="odoo-button" id="export_xlsx" name="export_xlsx">EXCEL</button>
+            </div>
+            <div class="table-container">
+                <table t-ref="payroll_table" id="payroll_table" class="w-100">
+                </table>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- View hr.leave.type form -->
+    <record id="view_hr_leave_type_form" model="ir.ui.view">
+        <field name="name">view.hr.leave.type.form</field>
+        <field name="model">hr.leave.type</field>
+        <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='time_type']" position="after">
+                <field name="is_self_management" widget="boolean_toggle" groups="hr_self_management.admin_hr_self_management"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

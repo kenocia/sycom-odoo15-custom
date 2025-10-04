@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="sar_sales_book_excel_report_action" model="ir.actions.report">
+        <field name="name">Libro de Ventas Excel</field>
+        <field name="model">sar.sales.book</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">cmc_sales_book.sales_book_excel_report</field>
+        <field name="report_file">cmc_sales_book.sales_book_excel_report</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="sar_sales_book_action" model="ir.actions.report">
+        <field name="name">Libro de Ventas SAR</field>
+        <field name="model">sar.sales.book</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">cmc_sales_book.hn_sar_sales_book_pdf_report</field>
+        <field name="binding_model_id" ref="cmc_sales_book.model_sar_sales_book"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="cmc_sales_book.sar_sales_book_paper_format"/>
+    </record>
+
+</odoo>

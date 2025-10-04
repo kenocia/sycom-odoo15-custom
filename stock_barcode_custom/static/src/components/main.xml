@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="stock_barcode.MainComponent" t-inherit-mode="extension" owl="1" t-translation="off">
+        <!-- Override header message to add the hand icon is some options need to be selected -->
+        <xpath expr="//button[hasclass('o_cancel_operation')]" position="attributes">
+             <attribute name="class">o_cancel_operation btn-lg btn d-none btn-dark text-uppercase</attribute>
+        </xpath>
+        <xpath expr="//button[hasclass('o_add_line')]" position="attributes">
+             <attribute name="class">o_add_line btn d-none btn-secondary text-uppercase</attribute>
+        </xpath>
+    </t>
+</templates>

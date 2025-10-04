@@ -1,0 +1,6 @@
+model_id:id,group_id:id,id,name,perm_read,perm_write,perm_create,perm_unlink
+model_overtime_approval_work_schedule,base.group_user,access_overtime_approval_work_schedule_manager,overtime.approval.work.schedule,1,1,1,1
+model_overtime_approval_work_schedule_line,base.group_user,access_overtime_approval_work_schedule_line_manager,overtime.approval.work.schedule.line,1,1,1,1
+model_overtime_approval_work_schedule_approved,base.group_user,acces_overtime_approval_work_schedule_approved_manager,overtime.approval.work.schedule.approved,1,1,1,1
+model_overtime_hours,base.group_user,access_overtime_hours_manager,overtime.hours,1,1,1,1
+model_config_overtime_hours,base.group_user,access_config_overtime_hours_manager,config.overtime.hours,1,1,1,1

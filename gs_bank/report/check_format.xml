@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+	<template id="report_template_cheque_voucher">
+		<t t-call="web.basic_layout">
+			<t t-foreach="docs" t-as="o">
+				<div class="page">
+					<div class="oe_structure"/>
+
+					<style>
+						tr.box {
+                            width: 300px;
+                            padding: 25px;
+                            border: 2px solid black;
+                            margin: 25px;
+						}
+						.head {
+						    size : 40px;
+						}
+					</style>
+
+					<t t-set="months" t-value="['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']"/>
+
+					<t t-set="current_month" t-value="months[(o.move_date.month - 1)]"/>
+
+
+
+					<table style="width:100%; font-size:15px; border:1px; padding:3px 0px 0px 0px">
+
+						<tr>
+							<td style="width:100%;">
+								<t t-if="o.move_date">
+									<table style="width:100%; font-size:14px; padding:15px 0px 0px 0px">
+										<tbody>
+											<tr>
+												<t t-if="o.move_date">
+													<td style="width:30%;"/>
+													<td style="width:25%;"/>
+													<td style="width:45%;">
+														<table style="width:100%; font-size:16px;">
+															<tbody>
+																<tr>
+																	<td style="width:30%;">
+																		<strong>
+																			<p class="text-right"><span t-field="o.company_id.city"/> <span t-esc="o.move_date.strftime('%d')"/> de <span t-esc="current_month"/> del <span t-esc="o.move_date.strftime('%Y')"/></p>
+																		</strong>
+																	</td>
+																</tr>
+															</tbody>
+														</table>
+													</td>
+												</t>
+											</tr>
+										</tbody>
+									</table>
+								</t>
+
+							</td>
+						</tr>
+						<br>
+							<tr>
+								<td style="width:100%; padding:42px 23px 1px 0px;">
+									<table style="width:100%; font-size:18px; border:1px; pb-10">
+										<tbody>
+											<tr>
+												<td style="width:70%;">
+													<strong>
+														<p class="text-center">
+															""
+															<span t-esc="o.paid_to_id.name"/>
+															""
+														</p>
+													</strong>
+												</td>
+												<td style="width:30%;">
+													<strong>
+														<p class="text-right">
+															<span/>
+															""
+															<span t-field="o.total_amount"/>
+															""
+														</p>
+													</strong>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<td style="width:100%; padding:12px 20px 200px 0px;">
+									<table style="width:100%; font-size:18px; border:1px;">
+										<tbody>
+
+											<tr>
+												<td style="width:90%;">
+													<strong>
+														<p class="text-center">
+															""
+															<span t-esc="o.decimal_a_letras(o.total_amount)"/>
+															<!-- <span t-esc="o.to_word(o.total_amount, o.currency_id.name).rsplit(' ', 1)[0]"/> -->
+															""
+														</p>
+													</strong>
+												</td>
+												<td style="width:10%;"/>
+											</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+						</br>
+					</table>
+
+                    <div style="text-align: center; margin-bottom: 50px; margin-top: 50px;">
+                      <p><t t-esc="o.desription"/></p>
+                    </div>
+
+                    <table class="table table-condensed pt-5" style="width:100%; margin-left: 50px; line-height: 0.1em;">
+                        <tbody>
+                            <t t-foreach="o.line_ids" t-as="line">
+                                <tr>
+                                    <td style="width:17%; text-align: right;"><t t-esc="line.account_id.code"/></td>
+                                    <td style="width:43%; text-align: center;"><t t-esc="line.account_id.name"/></td>
+                                    <td style="width:13%; text-align: right;"/>
+                                    <td style="width:13%; text-align: right;">
+                                      <t t-if="line.type_move == 'debit'">
+                                        <t t-esc="line.amount"/>
+                                      </t>
+                                    </td>
+                                    <td style="width:13%; text-align: left;">
+                                      <t t-if="line.type_move == 'credit'">
+                                        <t t-esc="line.amount"/>
+                                      </t>
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td style="width:17%; text-align: right;"><t t-esc="o.journal_id.default_account_id.code"/></td>
+                                <td style="width:43%; text-align: center;"><t t-esc="o.journal_id.default_account_id.name"/></td>
+                                <td style="width:13%; text-align: right;"/>
+                                <td style="width:13%; text-align: right;">
+                                </td>
+                                <td style="width:13%; text-align: left;">
+                                    <t t-esc="o.total_amount"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br/>
+				</div>
+			</t>
+		</t>
+	</template>
+</odoo>

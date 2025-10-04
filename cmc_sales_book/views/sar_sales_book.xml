@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--MENU ACTION-->
+    <record id="hn_sar_sales_book_menu_action" model="ir.actions.act_window">
+        <field name="name">Libro de Ventas</field>
+        <field name="res_model">sar.sales.book</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--FORM VIEW-->
+    <record id="sar_sales_book_form_view" model="ir.ui.view">
+        <field name="name">sar.sales.book.form.view</field>
+        <field name="model">sar.sales.book</field>
+        <field name="arch" type="xml">
+            <form>
+                <!-- HEADER AND BUTTONS -->
+                <header>
+                    <button name="get_invoices" string="Traer Ventas" type="object" class="oe_highlight"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"
+                    />
+
+                    <button name="sales_book_excel_report" string="Imprimir Excel" type="object" class="oe_highlight"
+                            attrs="{'invisible': [('state', '!=', 'validated')]}"
+                    />
+
+                    <button name="action_validate" string="Validar" type="object" class="oe_highlight"
+                            attrs="{'invisible': [('state', 'in', ['validated', 'draft'])]}"
+                    />
+
+                    <button name="delete_lines" string="Reestablecer a Borrador" type="object"
+                            attrs="{'invisible': [('state', '!=', 'computed')]}"
+                    />
+
+                    <button name="delete_lines" string="Reestablecer a Borrador" type="object"
+                            attrs="{'invisible': [('state', '!=', 'validated')]}" groups="cmc_sales_book.sar_sales_book_set_draft_button"
+                    />
+
+                    <field name="state" widget="statusbar"/>
+
+                </header>
+
+                <sheet>
+
+                    <!-- TITTLE -->
+                    <div class="oe_title mb24">
+                        <h1>
+                          <field name="name" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </h1>
+                        <group>
+                            <field name="sales_type" widget="radio" options="{'horizontal': true}" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="journal_ids" attrs="{'readonly': [('state', '!=', 'draft')]}" widget="many2many_tags" options="{'no_quick_create':True,'no_create_edit':True}"/>
+                        </group>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="date_from" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="taxed_total_15"/>
+                            <field name="taxed_total_18"/>
+                            <field name="total_exempt_amount"/>
+                            <field name="total_exonerated_amount"/>
+                        </group>
+                        <group>
+                            <field name="date_to" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+
+                            <field name="moves_qty"/>
+                            <field name="refunds_qty"/>
+                            <field name="taxed_total_amount"/>
+                            <field name="tax_total"/>
+                            <field name="subtotal_sales"/>
+                            <field name="total_sales"/>
+                        </group>
+                    </group>
+
+                    <!-- NOTEBOOK -->
+                    <notebook>
+                        <page string="Listado de Ventas">
+                            <field name="line_ids" readonly="1">
+                                <tree editable="bottom">
+                                    <field name="move_type" optional="show"/>
+                                    <field name="invoice_id" optional="show"/>
+                                    <field name="date" optional="show"/>
+                                    <field name="partner_id" optional="show"/>
+                                    <field name="partner_rtn" optional="show"/>
+                                    <field name="cai" optional="show"/>
+                                    <field name="invoice_number" optional="show"/>
+                                    <field name="n_oce" optional="hide"/>
+                                    <field name="oce" optional="hide"/>
+                                    <field name="constancia_oce" optional="hide"/>
+                                    <field name="registro_sag" optional="hide"/>
+                                    <field name="taxed_total_15" optional="hide" sum="Total"/>
+                                    <field name="taxed_total_18" optional="hide" sum="Total"/>
+                                    <field name="taxed_total_amount" optional="show" sum="Total"/>
+                                    <field name="total_exempt_amount" optional="show" sum="Total"/>
+                                    <field name="total_exonerated_amount" optional="hide" sum="Total"/>
+                                    <field name="tax_total" optional="show" sum="Total"/>
+                                    <field name="subtotal" optional="show" sum="Total"/>
+                                    <field name="total" optional="show" sum="Total"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <!-- CHATTER -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+</odoo>

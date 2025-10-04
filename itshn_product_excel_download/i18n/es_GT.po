@@ -1,0 +1,124 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#   * itshn_product_excel_download
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0+e-20230816\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-07-08 16:35+0000\n"
+"PO-Revision-Date: 2024-07-08 16:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: itshn_product_excel_download
+#: model_terms:ir.ui.view,arch_db:itshn_product_excel_download.view_product_export_wizard
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: itshn_product_excel_download
+#: model:ir.model.fields,field_description:itshn_product_excel_download.field_product_export_wizard__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: itshn_product_excel_download
+#: model:ir.model.fields,field_description:itshn_product_excel_download.field_product_export_wizard__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: itshn_product_excel_download
+#: model:ir.model.fields,field_description:itshn_product_excel_download.field_product_export_wizard__display_name
+msgid "Display Name"
+msgstr "Descripción"
+
+#. module: itshn_product_excel_download
+#: model_terms:ir.ui.view,arch_db:itshn_product_excel_download.view_product_export_wizard
+msgid "Export"
+msgstr "Exportar"
+
+#. module: itshn_product_excel_download
+#: model:ir.actions.server,name:itshn_product_excel_download.action_product_template_export
+#: model_terms:ir.ui.view,arch_db:itshn_product_excel_download.view_product_export_wizard
+msgid "Export Products"
+msgstr "Exportar Productos"
+
+#. module: itshn_product_excel_download
+#: model_terms:ir.ui.view,arch_db:itshn_product_excel_download.product_template_tree_view_inherit
+msgid "Export to Excel"
+msgstr "Exportar a Excel"
+
+#. module: itshn_product_excel_download
+#: model:ir.model.fields,field_description:itshn_product_excel_download.field_product_export_wizard__file_data
+msgid "File"
+msgstr "Archivo"
+
+#. module: itshn_product_excel_download
+#: model:ir.model.fields,field_description:itshn_product_excel_download.field_product_export_wizard__file_name
+msgid "File Name"
+msgstr "Nombre de Archivo"
+
+#. module: itshn_product_excel_download
+#: model:ir.model.fields,field_description:itshn_product_excel_download.field_product_export_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: itshn_product_excel_download
+#: model:ir.model.fields,field_description:itshn_product_excel_download.field_product_export_wizard____last_update
+msgid "Last Modified on"
+msgstr "Última modificación el"
+
+#. module: itshn_product_excel_download
+#: model:ir.model.fields,field_description:itshn_product_excel_download.field_product_export_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: itshn_product_excel_download
+#: model:ir.model.fields,field_description:itshn_product_excel_download.field_product_export_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: itshn_product_excel_download
+#: model:ir.model,name:itshn_product_excel_download.model_product_export_wizard
+msgid "Product Export Wizard"
+msgstr "Asistente de Exportación de Productos"
+
+#. module: itshn_product_excel_download
+#: model:ir.model,name:itshn_product_excel_download.model_product_template
+msgid "Product Template"
+msgstr "Plantilla de producto"
+
+#. module: itshn_product_excel_download
+msgid "Image"
+msgstr "Imagen"
+
+#. module: itshn_product_excel_download
+msgid "Name"
+msgstr "Nombre"
+
+#. module: itshn_product_excel_download
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: itshn_product_excel_download
+msgid "Quantity on Hand"
+msgstr "Cantidad en Mano"
+
+#. module: itshn_product_excel_download
+msgid "File Name"
+msgstr "Nombre de Archivo"
+
+#. module: itshn_product_excel_download
+msgid "Sales Price"
+msgstr "Precio de Venta"
+
+#. module: itshn_product_excel_download
+msgid "Pricelist Price"
+msgstr "Precio de Tarifa"
+
+#. module: itshn_product_excel_download
+msgid "Pricelist"
+msgstr "Tarifa"

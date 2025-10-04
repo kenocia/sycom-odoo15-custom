@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_price_security_manager,access_product_price_security_manager,product.model_product_template,product_price_security.group_product_price_security,1,1,1,1

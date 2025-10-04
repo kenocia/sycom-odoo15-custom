@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record id="view_picking_form" model="ir.ui.view" >
+            <field name="name">stock.picking.form</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock_stock_by_warehouse.view_picking_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//page/field[@name='move_ids_without_package']/tree/field[@name='product_uom_qty']" position="after">
+                    <field name="stock_distribution_widget" invisible="1"/>
+                    <widget name="stock_distribution_widget" width="20px"/>
+                </xpath>
+
+                <xpath expr="//field[@name='move_line_nosuggest_ids']/tree/field[@name='qty_done']" position="after">
+                    <field name="stock_distribution_widget" invisible="1"/>
+                    <widget name="stock_distribution_widget" width="20px"/>
+                </xpath>
+
+                <xpath expr="//field[@name='move_line_ids_without_package']/tree/field[@name='qty_done']" position="after">
+                    <field name="stock_distribution_widget" invisible="1"/>
+                    <widget name="stock_distribution_widget" width="20px"/>
+                </xpath>
+
+            </field>
+        </record>
+
+</odoo>

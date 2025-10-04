@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="view_picking_form" model="ir.ui.view" >
+		<field name="name">stock.picking.form</field>
+		<field name="model">stock.picking</field>
+		<field name="inherit_id" ref="stock.view_picking_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//page[@name='operations']/field[@name='move_ids_without_package']/tree/field[@name='quantity_done']" position="before">
+				<field name="product_serie"/>
+			</xpath>
+		</field>
+	</record>
+
+	<record id="view_move_line_form" model="ir.ui.view">
+	    <field name="name">stock.move.line.serie</field>
+	    <field name="model">stock.move.line</field>
+	    <field name="inherit_id" ref="stock.view_move_line_form"/>
+	    <field name="arch" type="xml">
+	        <xpath expr="//field[@name='location_dest_id']" position="after">
+	            <field name="product_serie"/>
+	        </xpath>
+	    </field>
+	</record>
+
+	<record id="stock_move_line_product_serie_selector" model="ir.ui.view">
+	    <field name="name">stock.move.line.serie.selector</field>
+	    <field name="model">stock.move.line</field>
+	    <field name="inherit_id" ref="stock_barcode.stock_move_line_product_selector"/>
+	    <field name="arch" type="xml">
+	        <xpath expr="//div[4]" position="before">
+				  	<div class="row">
+						  <div class="col-6 col-md-6 my-2 d-flex align-items-baseline">
+								<i class="fa fa-fw fa-lg fa-server mr-3" title="Serie producto"/>
+							  	<field name="product_serie" class="w-50 w-md-100"   placeholder="Serie"/>
+						  </div>
+            	</div>
+				</xpath>
+				<xpath expr="//div[5]" position="before">
+				  	<div class="row">
+						  <div class="col-6 col-md-6 my-3 d-flex align-items-baseline">
+						  		<i class="fa fa-fw fa-lg fa-user mr-3" title="Usuario"/>
+							  	<field name="user_id" class="w-50 w-md-100"   placeholder="usuario"/>
+						  </div>
+            	</div>
+	        </xpath>
+	    </field>
+	</record>
+
+
+</odoo>

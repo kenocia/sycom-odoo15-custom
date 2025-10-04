@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View hr.payroll.report form -->
+    <record id="view_hr_hn_payroll_report_form" model="ir.ui.view">
+        <field name="name">view.hr.hn.payroll.report.form</field>
+        <field name="model">hr.hn.payroll.report</field>
+        <field name="arch" type="xml">
+            <form string="Reporte de nómina">
+                <header></header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="lot_id"/>
+                        <h1>
+                            <field name="lot_id" placeholder="Lote..." options="{'no_create': true, 'no_open': true}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Action hr.payroll.report -->
+    <record model="ir.actions.act_window" id="action_hr_hn_payroll_report">
+        <field name="name">Reporte de nómina</field>
+        <field name="res_model">hr.hn.payroll.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_hr_hn_payroll_report_form"/>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

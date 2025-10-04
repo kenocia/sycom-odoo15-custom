@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hr_employee_form_view" model="ir.ui.view">
+        <field name="name">hr.employee.form.view</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <field name="category_ids" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="mobile_phone" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="work_phone" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="work_email" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="department_id" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="parent_id" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="work_location_id" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="address_home_id" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="bank_account_id" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="marital" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="country_id" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="identification_id" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="gender" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="birthday" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="country_of_birth" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="children" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="certificate" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="study_field" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="job_id" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="emergency_contact" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="emergency_phone" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

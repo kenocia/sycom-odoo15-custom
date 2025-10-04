@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="sar_dmc_book_set_draft_button" model="res.groups">
+        <field name="name">Botón de Restablecer a Borrador en el reporte de DMC</field>
+    </record>
+</odoo>

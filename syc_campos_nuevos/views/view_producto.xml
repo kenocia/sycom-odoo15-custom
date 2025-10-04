@@ -1,0 +1,14 @@
+<odoo>
+    <record id="form_campos_productos" model="ir.ui.view">
+      <field name="model">product.template</field>
+      <field name="name">Product Template Form View</field>
+      <field name="inherit_id" ref="product.product_template_form_view"/>
+      <field name="arch" type="xml">
+      <xpath expr="//field[@name='detailed_type']" position="after">
+        <field name="descripcion_prov"/>
+        <field name="garantia"/>
+        <field name="referencia_producto"/>
+      </xpath>  
+      </field>
+    </record>
+</odoo>

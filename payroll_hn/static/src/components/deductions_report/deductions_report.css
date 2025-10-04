@@ -1,0 +1,109 @@
+/* styles.css */
+.input-container {
+    display: flex;
+    justify-content: center; /* Alineación de elementos al centro */
+    padding: 5px;
+}
+
+.odoo-input {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    margin: 0 10px;
+}
+
+.odoo-input input {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 200px;
+}
+
+.odoo-button {
+    padding: 8px 20px;
+    font-size: 14px;
+    border: 2px solid #624159;
+    border-radius: 4px;
+    background-color: #714B67;
+    cursor: pointer;
+    color: #fff;
+}
+
+.odoo-button:hover {
+    background-color: #624159;
+}
+
+.w-100 { 
+    width: 100%; 
+} 
+
+.w-90 { 
+    width: 90%; 
+} 
+
+.w-80 { 
+    width: 80%; 
+} 
+
+.w-70 { 
+    width: 70%; 
+} 
+
+.w-60 { 
+    width: 60%;
+}
+
+.w-50 { 
+    width: 50%;
+}
+
+.w-49 { 
+    width: 49%;
+}
+
+.w-40 { 
+    width: 40%;
+}
+
+.w-30 { 
+    width: 30%;
+}
+
+.w-20 { 
+    width: 20%;
+}
+
+.w-10 { 
+    width: 10%;
+}
+
+.l-10 {
+    padding-left: 10px;
+}
+
+.r-10 {
+    padding-right: 10px;
+}
+
+.center {
+    text-align: center;
+}
+
+.left {
+    text-align: left;
+}
+
+.right {
+    text-align: right;
+}
+
+.w-33 { 
+    width: 33.33%;
+}
+
+.table-container {
+    max-height: 600px; /* Establece la altura máxima */
+    overflow-y: auto; /* Agrega scroll vertical si es necesario */
+    border: 1px solid #ddd; /* Puedes ajustar el borde según sea necesario */
+}

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="hn_sar_purchase_book_pdf_report">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="web.html_container">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+
+                        <table style="width: 100%" class="table">
+                            <tr>
+                                <td style="width: 10%; text-align: center;">
+                                    <img
+                                        src='/web/binary/company_logo'
+                                        height="100px"
+                                    />
+                                </td>
+                                <td class="align-middle" style="width: 90%; text-align: center;">
+                                    <span style="font-weight: bold; font-size: 20px;" t-esc="res_company.name.upper()"/><br/>
+                                    <span style="font-weight: bold;" t-esc="o.name"/><br/>
+                                    <span style="font-size: 12px;">Expresadas en Lempiras de Honduras</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                    </div>
+
+
+                    <div class="page">
+                        <!--INFO GENERAL DEL REPORTE -->
+                        <div style="width: 90%; margin: auto;" class="d-flex flex-row">
+
+                            <div style="width: 70%;">
+                                <span style="font-weight: bold;">Fecha Inicio: </span> <span t-esc="o.date_from.strftime('%d/%m/%Y')"/> <br/>
+                                <span style="font-weight: bold;">Total Gravado 15%: </span> L <span t-esc="'{0:,.2f}'.format(round(o.taxed_total_15,2))"/> <br/>
+                                <span style="font-weight: bold;">Total Gravado 18%: </span> L <span t-esc="'{0:,.2f}'.format(round(o.taxed_total_18,2))"/> <br/>
+                                <span style="font-weight: bold;">Compras Exentas: </span> L <span t-esc="'{0:,.2f}'.format(round(o.total_exempt_amount,2))"/> <br/>
+                                <span style="font-weight: bold;">Compras Exoneradas: </span> L <span t-esc="'{0:,.2f}'.format(round(o.total_exonerated_amount,2))"/> <br/>
+                            </div>
+
+                            <div style="width: 30%;">
+                                <span style="font-weight: bold;">Fecha Hasta: </span> <span t-esc="o.date_to.strftime('%d/%m/%Y')"/> <br/>
+                                <span style="font-weight: bold;">N. Facturas: </span> <span t-esc="o.moves_qty"/> <br/>
+                                <span style="font-weight: bold;">Total Gravado: </span> L <span t-esc="'{0:,.2f}'.format(round(o.taxed_total_amount,2))"/> <br/>
+                                <span style="font-weight: bold;">Total Impuestos: </span> L <span t-esc="'{0:,.2f}'.format(round(o.tax_total,2))"/> <br/>
+                                <span style="font-weight: bold;">SubTotal Compras: </span> L <span t-esc="'{0:,.2f}'.format(round(o.subtotal_purchases,2))"/> <br/>
+                                <span style="font-weight: bold;">Total Compras: </span> L <span t-esc="'{0:,.2f}'.format(round(o.total_purchases,2))"/> <br/>
+                            </div>
+                        </div>
+
+                        <br/>
+                        <br/>
+
+                        <!-- TABLA DE MOVIMIENTOS-->
+                        <table style="width: 100%;" class="table table-striped">
+                            <!--ENCABEZADO -->
+                            <thead>
+                                <tr style="background-color: #342f2b; color: white;">
+                                    <th style="font-weight: bold; text-align: center; vertical-align: center;">
+                                        <span>Fecha</span>
+                                    </th>
+
+                                    <th style="font-weight: bold; text-align: center; vertical-align: center;">
+                                        <span>Proveedor</span>
+                                    </th>
+
+                                    <th style="font-weight: bold; text-align: center; vertical-align: center;">
+                                        <span>RTN</span>
+                                    </th>
+
+                                    <th style="font-weight: bold; text-align: center; vertical-align: center;">
+                                        <span>CAI</span>
+                                    </th>
+
+                                    <th style="font-weight: bold; text-align: center; vertical-align: center;">
+                                        <span># Factura</span>
+                                    </th>
+
+                                    <th style="font-weight: bold; text-align: center; vertical-align: center;">
+                                        <span>T. Gravado</span>
+                                    </th>
+
+                                    <th style="font-weight: bold; text-align: center; vertical-align: center;">
+                                        <span>T. Exento</span>
+                                    </th>
+
+                                    <th style="font-weight: bold; text-align: center; vertical-align: center;">
+                                        <span>Exonerado</span>
+                                    </th>
+
+                                    <th style="font-weight: bold; text-align: center; vertical-align: center;">
+                                        <span>Impuestos</span>
+                                    </th>
+
+                                    <th style="font-weight: bold; text-align: center; vertical-align: center;">
+                                        <span>Subtotal</span>
+                                    </th>
+
+                                    <th style="font-weight: bold; text-align: center; vertical-align: center;">
+                                        <span>Total</span>
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <!-- LINEAS DE REPORTE -->
+                            <t t-foreach="o.line_ids" t-as="line">
+                                <tr style="vertical-align: center;">
+                                    <td style="font-size: 12px; text-align: center; vertical-align: center;">
+                                        <span t-field="line.date"/>
+                                    </td>
+
+                                    <td style="font-size: 12px; text-align: left; vertical-align: center;">
+                                        <span t-field="line.provider_id.name"/>
+                                    </td>
+
+                                    <td style="font-size: 12px; text-align: center; vertical-align: center;">
+                                        <span t-field="line.provider_rtn"/>
+                                    </td>
+
+                                    <td style="font-size: 12px; text-align: center; vertical-align: center;">
+                                        <span t-field="line.cai"/>
+                                    </td>
+
+
+                                    <td style="font-size: 12px; text-align: center; vertical-align: center;">
+                                        <span t-field="line.invoice_number"/>
+                                    </td>
+
+                                    <td style="font-size: 12px; text-align: right; vertical-align: center;">
+                                        <span t-esc="'{0:,.2f}'.format(round(line.taxed_total_amount,2))"/>
+                                    </td>
+
+                                    <td style="font-size: 12px; text-align: right; vertical-align: center;">
+                                        <span t-esc="'{0:,.2f}'.format(round(line.total_exempt_amount,2))"/>
+                                    </td>
+
+                                    <td style="font-size: 12px; text-align: right; vertical-align: center;">
+                                        <span t-esc="'{0:,.2f}'.format(round(line.total_exonerated_amount,2))"/>
+                                    </td>
+
+                                    <td style="font-size: 12px; text-align: right; vertical-align: center;">
+                                        <span t-esc="'{0:,.2f}'.format(round(line.tax_total,2))"/>
+                                    </td>
+
+                                    <td style="font-size: 12px; text-align: right; vertical-align: center;">
+                                        <span t-esc="'{0:,.2f}'.format(round(line.subtotal,2))"/>
+                                    </td>
+
+                                    <td style="font-size: 12px; text-align: right; vertical-align: center;">
+                                        <span t-esc="'{0:,.2f}'.format(round(line.total,2))"/>
+                                    </td>
+                                </tr>
+                            </t>
+
+                            <!-- SECCION DE TOTALES -->
+                            <tr style="vertical-align: center;">
+
+                                <td class="border border-white" style="border: none; background-color: white;" colspan="5"/>
+
+                                <td style="font-size: 12px; text-align: right; vertical-align: center; background-color: #342f2b; color: white;">
+                                    L <span t-esc="'{0:,.2f}'.format(round(o.taxed_total_amount,2))"/>
+                                </td>
+
+                                <td style="font-size: 12px; text-align: right; vertical-align: center; background-color: #342f2b; color: white;">
+                                    L <span t-esc="'{0:,.2f}'.format(round(o.total_exempt_amount,2))"/>
+                                </td>
+
+                                <td style="font-size: 12px; text-align: right; vertical-align: center; background-color: #342f2b; color: white;">
+                                    L <span t-esc="'{0:,.2f}'.format(round(o.total_exonerated_amount,2))"/>
+                                </td>
+
+                                <td style="font-size: 12px; text-align: right; vertical-align: center; background-color: #342f2b; color: white;">
+                                    L <span t-esc="'{0:,.2f}'.format(round(o.tax_total,2))"/>
+                                </td>
+
+                                <td style="font-size: 12px; text-align: right; vertical-align: center; background-color: #342f2b; color: white;">
+                                    L <span t-esc="'{0:,.2f}'.format(round(o.subtotal_purchases,2))"/>
+                                </td>
+
+                                <td style="font-size: 12px; text-align: right; vertical-align: center; background-color: #342f2b; color: white;">
+                                    L <span t-esc="'{0:,.2f}'.format(round(o.total_purchases,2))"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

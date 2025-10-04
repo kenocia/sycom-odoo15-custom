@@ -1,0 +1,4 @@
+model_id:id,group_id:id,id,name,perm_read,perm_write,perm_create,perm_unlink
+model_hr_self_management,base.group_user,access_hr_self_management_manager,hr.self.management,1,1,1,1
+model_leave_register,base.group_user,access_leave_register_manager,leave.register,1,1,1,1
+model_vacations_consult,base.group_user,access_vacations_consult_manager,vacations.consult,1,1,1,1

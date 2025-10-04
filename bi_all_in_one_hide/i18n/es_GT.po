@@ -1,0 +1,126 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bi_all_in_one_hide
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-24 20:45+0000\n"
+"PO-Revision-Date: 2025-01-24 14:51-0600\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es_GT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.5\n"
+
+#. module: bi_all_in_one_hide
+#. openerp-web
+#: code:addons/bi_all_in_one_hide/static/src/js/hide_create_edit_button.js:0
+#, python-format
+msgid "Archive"
+msgstr "Archivar"
+
+#. module: bi_all_in_one_hide
+#. openerp-web
+#: code:addons/bi_all_in_one_hide/static/src/js/hide_create_edit_button.js:0
+#, python-format
+msgid "Are you sure that you want to archive all the selected records?"
+msgstr "Esta seguro que desea archivar todos los registros seleccionados?"
+
+#. module: bi_all_in_one_hide
+#. openerp-web
+#: code:addons/bi_all_in_one_hide/static/src/js/hide_create_edit_button.js:0
+#, python-format
+msgid "Are you sure that you want to archive this record?"
+msgstr "Esta seguro que desea archivar este registro?"
+
+#. module: bi_all_in_one_hide
+#. openerp-web
+#: code:addons/bi_all_in_one_hide/static/src/xml/create_edit_button.xml:0
+#, python-format
+msgid "Create"
+msgstr "Crear"
+
+#. module: bi_all_in_one_hide
+#. openerp-web
+#: code:addons/bi_all_in_one_hide/static/src/js/hide_create_edit_button.js:0
+#, python-format
+msgid "Delete"
+msgstr "Eliminar"
+
+#. module: bi_all_in_one_hide
+#. openerp-web
+#: code:addons/bi_all_in_one_hide/static/src/js/hide_create_edit_button.js:0
+#, python-format
+msgid "Duplicate"
+msgstr "Duplicar"
+
+#. module: bi_all_in_one_hide
+#. openerp-web
+#: code:addons/bi_all_in_one_hide/static/src/xml/create_edit_button.xml:0
+#, python-format
+msgid "Edit"
+msgstr "Editar"
+
+#. module: bi_all_in_one_hide
+#. openerp-web
+#: code:addons/bi_all_in_one_hide/static/src/js/hide_create_edit_button.js:0
+#, python-format
+msgid "Export"
+msgstr "Exportar"
+
+#. module: bi_all_in_one_hide
+#: model:res.groups,name:bi_all_in_one_hide.group_hide_action_btn
+msgid "Hide Action Button"
+msgstr "Ocultar botón de acción"
+
+#. module: bi_all_in_one_hide
+#: model:res.groups,name:bi_all_in_one_hide.group_create_btn_access
+msgid "Hide Create Button"
+msgstr "Ocultar botón crear"
+
+#. module: bi_all_in_one_hide
+#: model:res.groups,name:bi_all_in_one_hide.group_hide_delete_action
+msgid "Hide Delete Action"
+msgstr "Ocultar acción eliminar"
+
+#. module: bi_all_in_one_hide
+#: model:res.groups,name:bi_all_in_one_hide.group_hide_duplicate_action
+msgid "Hide Duplicate Action"
+msgstr "Ocultar acción duplicar"
+
+#. module: bi_all_in_one_hide
+#: model:res.groups,name:bi_all_in_one_hide.group_edit_form_btn_access
+msgid "Hide Edit Button "
+msgstr "Ocultar botón editar"
+
+#. module: bi_all_in_one_hide
+#: model:res.groups,name:bi_all_in_one_hide.group_hide_export_action
+msgid "Hide Export Action"
+msgstr "Ocultar acción exportar"
+
+#. module: bi_all_in_one_hide
+#: model:res.groups,name:bi_all_in_one_hide.group_export_btn_access
+msgid "Hide Export All Button"
+msgstr "Ocultar botón exportar todo"
+
+#. module: bi_all_in_one_hide
+#: model:res.groups,name:bi_all_in_one_hide.group_import_btn_access
+msgid "Hide Import Button"
+msgstr "Ocultar botón importar"
+
+#. module: bi_all_in_one_hide
+#: model:res.groups,name:bi_all_in_one_hide.group_hide_print_btn
+msgid "Hide Print Button"
+msgstr "Ocultar botón imprimir"
+
+#. module: bi_all_in_one_hide
+#. openerp-web
+#: code:addons/bi_all_in_one_hide/static/src/js/hide_create_edit_button.js:0
+#, python-format
+msgid "Unarchive"
+msgstr "Desarchivar"

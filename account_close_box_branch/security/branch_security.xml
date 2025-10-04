@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<odoo noupdate="1">
+
+    <record id="close_box_branch_rule" model="ir.rule">
+        <field name="name">close_box Branch</field>
+        <field name="model_id" ref="account_close_box.model_account_close_box"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('branch_id','=',False),('branch_id','=',user.branch_id.id)]</field>
+        <field name="groups" eval="[(4, ref('branch.group_branch_user'))]"/>
+    </record>
+
+    <record id="close_box_branch_manager_rule" model="ir.rule">
+        <field name="name">close_box Manager</field>
+        <field name="model_id" ref="account_close_box.model_account_close_box"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups" eval="[(4, ref('branch.group_branch_user_manager'))]"/>
+    </record>
+
+</odoo>
